@@ -15,16 +15,22 @@ export const contact = {
   whatsapp: WHATSAPP_NUMBER,
   whatsappMessage: WHATSAPP_MESSAGE,
   whatsappHref: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
-  email: "hello@kappinessonline.com",
+  email: "infokappiness@gmail.com",
   hours: "9 AM – 9 PM IST · Every day",
+} as const;
+
+export const company = {
+  name: "Kappiness Mental Health and Therapeutic Centre",
+  address: "Tc 16/233 Evra 325 A Eswaravilasam Road Jagathy, Near Carmel Higher Secondary School, Cotton Hill, Vazhuthacaud, Thiruvananthapuram, Kerala 695014",
+  addressShort: "Vazhuthacaud, Thiruvananthapuram, Kerala",
 } as const;
 
 export const nav = {
   primary: [
-    { label: "Psychologists", href: "#psychologists" },
-    { label: "Services", href: "#services" },
-    { label: "FAQ", href: "#faq" },
-    { label: "About Us", href: "#about" },
+    { label: "Psychologists", href: "/#psychologists" },
+    { label: "Services", href: "/#services" },
+    { label: "FAQ", href: "/#faq" },
+    { label: "About Us", href: "/#why-kappiness" },
   ],
   ctaLabel: "Book Consultation",
   ctaHref: "/booking",

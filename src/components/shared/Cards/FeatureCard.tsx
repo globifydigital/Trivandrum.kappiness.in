@@ -1,8 +1,5 @@
-"use client";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { fadeInUpSm } from "@/animations/variants";
 
 interface FeatureCardProps {
   icon: ReactNode;
@@ -20,11 +17,10 @@ export function FeatureCard({
   iconWrapperClass = "bg-clay-50 text-clay-600",
 }: FeatureCardProps) {
   return (
-    <motion.div
-      variants={fadeInUpSm}
+    <div
       className={cn(
         "flex flex-col p-6 rounded-[24px] bg-white shadow-[var(--shadow-xs)] border border-transparent",
-        "transition-all duration-300 hover:shadow-[var(--shadow-sm)] hover:border-cream-sunken",
+        "transition-all duration-300 hover:shadow-[var(--shadow-sm)] hover:border-cream-sunken hover:scale-[1.02] hover:-translate-y-[2px]",
         className
       )}
     >
@@ -42,6 +38,6 @@ export function FeatureCard({
       <p className="font-sans text-[15px] text-ink-700 leading-[1.6]">
         {description}
       </p>
-    </motion.div>
+    </div>
   );
 }

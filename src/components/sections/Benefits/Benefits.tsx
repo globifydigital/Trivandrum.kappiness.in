@@ -1,9 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ShieldCheck, MonitorPlay, CalendarDays, MessageSquare, HeartHandshake, TrendingUp } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading/SectionHeading";
-import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
 const benefitsData = [
   {
@@ -40,7 +36,7 @@ const benefitsData = [
 
 export function Benefits() {
   return (
-    <section className="py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden bg-cream-base" id="benefits">
+    <section className="py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden bg-cream-base reveal-on-scroll" id="benefits">
       <div className="mx-auto max-w-[1280px]">
         <SectionHeading
           variant="centered"
@@ -51,20 +47,13 @@ export function Benefits() {
           subheading="We've made online counselling simple, secure and effective — so you can focus on what truly matters: your well-being."
         />
 
-        <motion.div
-          variants={staggerContainerFast}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mt-16"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mt-16">
           {benefitsData.map((benefit, index) => {
             const Icon = benefit.icon;
             return (
-              <motion.div
+              <div
                 key={index}
-                variants={fadeInUpSm}
-                className="bg-white rounded-[24px] p-6 lg:p-8 flex items-start gap-5 shadow-[var(--shadow-card-rest)]"
+                className="bg-white rounded-[24px] p-6 lg:p-8 flex items-start gap-5 shadow-[var(--shadow-card-rest)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-[2px] transition-all duration-300"
               >
                 <div className="h-14 w-14 shrink-0 rounded-full bg-sage-50 text-clay-700 flex items-center justify-center">
                   <Icon className="h-6 w-6" strokeWidth={1.5} />
@@ -78,10 +67,10 @@ export function Benefits() {
                     {benefit.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -12,7 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/relationship-counselling-kerala",
     "/thank-you",
     "/privacy-policy",
-    "/terms-of-service"
+    "/terms-of-service",
+    "/terms",
+    "/contact",
+    "/disclaimer"
   ];
 
   return routes.map((route) => ({

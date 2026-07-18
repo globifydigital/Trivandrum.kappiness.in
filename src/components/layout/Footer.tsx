@@ -1,6 +1,8 @@
 "use client";
 
 import { ShieldCheck, Users, Star, Heart } from "lucide-react";
+import Link from "next/link";
+import { company, contact } from "@/config/site";
 
 export function Footer() {
   return (
@@ -63,6 +65,65 @@ export function Footer() {
           </div>
 
         </div>
+
+        {/* Company & Trust Details Row */}
+        <div className="mt-10 pt-8 border-t border-cream-sunken/60 grid grid-cols-1 lg:grid-cols-12 gap-8 text-xs text-ink-500">
+          <div className="lg:col-span-7 space-y-2">
+            <h5 className="font-display font-semibold text-ink-900 text-[15px] leading-tight">
+              {company.name}
+            </h5>
+            <p className="leading-relaxed text-[12px] text-ink-700 max-w-[68ch]">
+              {company.address}
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex flex-col lg:items-end justify-center gap-1.5 text-[12px] text-ink-700">
+            <p>
+              Phone:{" "}
+              <a href={`tel:${contact.phone}`} className="font-semibold text-ink-900 hover:text-sage-700 transition-colors">
+                {contact.phoneDisplay}
+              </a>
+            </p>
+            <p>
+              Email:{" "}
+              <a href={`mailto:${contact.email}`} className="font-semibold text-ink-900 hover:text-sage-700 transition-colors break-all">
+                {contact.email}
+              </a>
+            </p>
+            <p className="text-[11px] text-sage-700 font-medium">
+              Registered Mental Health Center · Rehabilitation Council of India Guidelines Compliant
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Legal Row */}
+        <div className="mt-6 pt-6 border-t border-cream-sunken/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="text-[11px] font-semibold text-sage-800 uppercase tracking-wider">
+              Legal:
+            </span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Link href="/privacy-policy" className="text-[11px] text-ink-500 hover:text-sage-700 transition-colors">
+                Privacy Policy
+              </Link>
+              <span className="text-[11px] text-cream-sunken/60 select-none">•</span>
+              <Link href="/terms" className="text-[11px] text-ink-500 hover:text-sage-700 transition-colors">
+                Terms & Conditions
+              </Link>
+              <span className="text-[11px] text-cream-sunken/60 select-none">•</span>
+              <Link href="/disclaimer" className="text-[11px] text-ink-500 hover:text-sage-700 transition-colors">
+                Disclaimer
+              </Link>
+              <span className="text-[11px] text-cream-sunken/60 select-none">•</span>
+              <Link href="/contact" className="text-[11px] text-ink-500 hover:text-sage-700 transition-colors">
+                Contact
+              </Link>
+            </div>
+          </div>
+          <p className="text-[10px] text-ink-500">
+            © {new Date().getFullYear()} {company.name}. All rights reserved.
+          </p>
+        </div>
+
       </div>
     </footer>
   );

@@ -1,9 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ShieldCheck, FileText, Lock, Heart } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading/SectionHeading";
-import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
 const safeHandsData = [
   {
@@ -30,7 +26,7 @@ const safeHandsData = [
 
 export function SafeHands() {
   return (
-    <section className="py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden bg-[#fdfaf5]" id="safe-hands">
+    <section className="py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden bg-[#fdfaf5] reveal-on-scroll" id="safe-hands">
       <div className="mx-auto max-w-[1280px]">
         <SectionHeading
           variant="centered"
@@ -41,20 +37,13 @@ export function SafeHands() {
           subheading="Your trust is our responsibility. We follow the highest standards of care, ethics and professionalism."
         />
 
-        <motion.div
-          variants={staggerContainerFast}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mt-16"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mt-16">
           {safeHandsData.map((item, index) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <div
                 key={index}
-                variants={fadeInUpSm}
-                className="bg-white rounded-[24px] p-8 lg:p-10 flex flex-col items-center text-center shadow-[var(--shadow-card-rest)]"
+                className="bg-white rounded-[24px] p-8 lg:p-10 flex flex-col items-center text-center shadow-[var(--shadow-card-rest)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="h-16 w-16 rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-6">
                   <Icon className="h-8 w-8" strokeWidth={1.5} />
@@ -66,10 +55,10 @@ export function SafeHands() {
                 <p className="font-sans text-[14px] text-ink-600 leading-relaxed">
                   {item.description}
                 </p>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

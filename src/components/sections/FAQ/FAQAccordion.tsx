@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, MessageSquareQuote, Clock, CalendarDays, Globe, Lock, Laptop, IndianRupee, Users, HelpCircle } from "lucide-react";
 
@@ -13,6 +13,10 @@ interface FAQItemProps {
 }
 
 function FAQItem({ question, answer, icon: Icon, isOpen, onClick }: FAQItemProps) {
+  const uniqueId = useId();
+  const buttonId = `faq-btn-${uniqueId}`;
+  const panelId = `faq-panel-${uniqueId}`;
+
   return (
     <div 
       className={`bg-white rounded-[20px] transition-all duration-300 overflow-hidden ${
@@ -21,8 +25,10 @@ function FAQItem({ question, answer, icon: Icon, isOpen, onClick }: FAQItemProps
     >
       <button
         type="button"
+        id={buttonId}
         onClick={onClick}
         aria-expanded={isOpen}
+        aria-controls={panelId}
         className="w-full px-6 py-5 flex items-center gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sage-500 rounded-[20px] transition-colors"
       >
         <div className="h-10 w-10 shrink-0 rounded-full bg-sage-50 text-clay-700 flex items-center justify-center">
@@ -39,6 +45,9 @@ function FAQItem({ question, answer, icon: Icon, isOpen, onClick }: FAQItemProps
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={buttonId}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

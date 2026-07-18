@@ -1,8 +1,5 @@
-"use client";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { fadeInUp, staggerContainerFast } from "@/animations/variants";
 
 type SectionHeadingVariant = "left" | "centered" | "split";
 
@@ -33,11 +30,7 @@ export function SectionHeading({
   const isSplit = variant === "split";
 
   return (
-    <motion.div
-      variants={staggerContainerFast}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+    <div
       className={cn(
         "flex flex-col mb-10 lg:mb-12",
         isCentered && "items-center text-center mx-auto max-w-[720px]",
@@ -47,8 +40,7 @@ export function SectionHeading({
     >
       <div className={cn(isSplit && "lg:max-w-[28ch]")}>
         {label && (
-          <motion.div
-            variants={fadeInUp}
+          <div
             className={cn(
               "flex items-center mb-3",
               isCentered && "justify-center"
@@ -75,12 +67,11 @@ export function SectionHeading({
                 <div className="w-10 h-px bg-ink-200 ml-3" />
               )}
             </div>
-          </motion.div>
+          </div>
         )}
 
-        <motion.h2
+        <h2
           id={id}
-          variants={fadeInUp}
           className={cn(
             "font-display font-medium text-ink-900 tracking-[-0.015em] leading-[1.15]",
             "text-3xl sm:text-4xl lg:text-[40px]",
@@ -88,12 +79,11 @@ export function SectionHeading({
           )}
         >
           {headline}
-        </motion.h2>
+        </h2>
       </div>
 
       {(subheading || cta) && (
-        <motion.div
-          variants={fadeInUp}
+        <div
           className={cn(
             "mt-5",
             isSplit && "lg:mt-0 lg:max-w-[55ch] lg:text-right"
@@ -114,8 +104,8 @@ export function SectionHeading({
               {cta}
             </div>
           )}
-        </motion.div>
+        </div>
       )}
-    </motion.div>
+    </div>
   );
 }

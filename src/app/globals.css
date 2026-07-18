@@ -69,6 +69,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     background-color: var(--color-cream-base);
     overflow-x: hidden;
   }
@@ -80,6 +81,7 @@
     font-feature-settings: "cv11", "ss01";
     font-variant-ligatures: common-ligatures;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 
   h1, h2, h3, h4 {
@@ -112,6 +114,25 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes fade-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal-on-scroll {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-slide-up both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

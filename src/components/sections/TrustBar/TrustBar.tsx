@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import {
   Stethoscope,
   Lock,
@@ -9,10 +6,6 @@ import {
   Zap,
   Star,
 } from "lucide-react";
-import {
-  fadeInUpSm,
-  staggerContainerFast,
-} from "@/animations/variants";
 
 type TrustItem = {
   icon: React.ReactNode;
@@ -63,21 +56,16 @@ const items: TrustItem[] = [
 export function TrustBar() {
   return (
     <div className="relative -mt-24 px-6 lg:-mt-32 lg:px-12">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={staggerContainerFast}
+      <div
         className="mx-auto max-w-[1360px] rounded-[32px] bg-white/10 border border-white/10 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-11 backdrop-blur-sm"
         role="list"
         aria-label="Why choose Kappiness"
       >
         <ul className="grid grid-cols-2 gap-y-8 gap-x-4 sm:grid-cols-3 sm:gap-y-10 lg:grid-cols-6 lg:gap-x-6">
           {items.map((item, i) => (
-            <motion.li
+            <li
               key={i}
-              variants={fadeInUpSm}
-              className="flex flex-col items-center text-center"
+              className="flex flex-col items-center text-center transition-transform hover:scale-105 duration-200"
             >
               <div
                 className={`flex h-14 w-14 items-center justify-center rounded-full ${item.circleClass}`}
@@ -91,10 +79,10 @@ export function TrustBar() {
               <div className="text-[15px] font-semibold leading-tight text-cream-50">
                 {item.secondary}
               </div>
-            </motion.li>
+            </li>
           ))}
         </ul>
-      </motion.div>
+      </div>
     </div>
   );
 }
