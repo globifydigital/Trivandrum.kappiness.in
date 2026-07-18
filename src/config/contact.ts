@@ -1,0 +1,4 @@
+/**
+ * contact — configuration constants.
+ */
+export {};

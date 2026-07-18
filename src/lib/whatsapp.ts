@@ -1,0 +1,4 @@
+/**
+ * whatsapp — module stub.
+ */
+export {};

@@ -1,0 +1,4 @@
+/**
+ * fetcher — module stub.
+ */
+export {};

@@ -1,0 +1,4 @@
+/**
+ * seo — module stub.
+ */
+export {};

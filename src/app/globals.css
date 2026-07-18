@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #FFFFFF;
+  --color-cream-base: #FBF7F0;
+  --color-cream-raised: #F5EFE4;
+  --color-cream-sunken: #F0E9DA;
+
+  --color-ink-900: #1F2A24;
+  --color-ink-800: #2E3A33;
+  --color-ink-700: #4A5550;
+  --color-ink-500: #7A857F;
+  --color-ink-400: #A0AAA5;
+  --color-ink-300: #C0C7C3;
+  --color-ink-200: #D4DAD6;
+
+  --color-sage-50: #EFF4EC;
+  --color-sage-100: #E1EADD;
+  --color-sage-200: #C6D6BF;
+  --color-sage-300: #A5BE9B;
+  --color-sage-400: #7FA275;
+  --color-sage-500: #5B8250;
+  --color-sage-600: #476B3F;
+  --color-sage-700: #365632;
+  --color-sage-800: #284022;
+
+  --color-clay-50: #FBF0E8;
+  --color-clay-100: #F5DBCC;
+  --color-clay-200: #EBBFA5;
+  --color-clay-300: #DFA07E;
+  --color-clay-400: #C67854;
+  --color-clay-500: #A0512E;
+  --color-clay-600: #7C3A1B;
+  --color-clay-700: #5C2B12;
+
+  --color-gold-500: #C68A2E;
+  --color-gold-400: #D9A24C;
+
+  --color-whatsapp: #25D366;
+
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+
+  --shadow-xs: 0 1px 2px rgba(31, 42, 36, 0.06);
+  --shadow-sm: 0 1px 3px rgba(31, 42, 36, 0.06), 0 1px 2px rgba(31, 42, 36, 0.04);
+  --shadow-card-rest: 0 1px 2px rgba(31, 42, 36, 0.04), 0 8px 20px -12px rgba(31, 42, 36, 0.10);
+  --shadow-card-hover: 0 4px 8px rgba(31, 42, 36, 0.06), 0 24px 48px -16px rgba(31, 42, 36, 0.14);
+  --shadow-cta-rest: 0 1px 2px rgba(31, 42, 36, 0.08), 0 10px 24px -8px rgba(160, 81, 46, 0.38);
+  --shadow-cta-hover: 0 2px 4px rgba(31, 42, 36, 0.10), 0 16px 32px -8px rgba(160, 81, 46, 0.48);
+  --shadow-float: 0 2px 4px rgba(31, 42, 36, 0.05), 0 20px 48px -20px rgba(31, 42, 36, 0.20);
+  --shadow-trust-bar: 0 2px 6px rgba(31, 42, 36, 0.04), 0 24px 60px -24px rgba(31, 42, 36, 0.14);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream-base);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-cream-base);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    font-variant-ligatures: common-ligatures;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+    letter-spacing: -0.02em;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  ::selection {
+    background-color: var(--color-clay-100);
+    color: var(--color-clay-700);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

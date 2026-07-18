@@ -1,0 +1,4 @@
+/**
+ * navigation — configuration constants.
+ */
+export {};

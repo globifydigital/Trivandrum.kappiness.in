@@ -1,0 +1,10 @@
+export * as home from "./home";
+export * as onlinePsychologistKerala from "./online-psychologist-kerala";
+export * as onlineCounsellingKerala from "./online-counselling-kerala";
+export * as anxietyCounsellingKerala from "./anxiety-counselling-kerala";
+export * as depressionCounsellingKerala from "./depression-counselling-kerala";
+export * as relationshipCounsellingKerala from "./relationship-counselling-kerala";
+export * as thankYou from "./thank-you";
+export * as privacy from "./privacy";
+export * as terms from "./terms";
+export * as shared from "./shared";

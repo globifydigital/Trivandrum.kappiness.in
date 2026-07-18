@@ -1,0 +1,4 @@
+/**
+ * cta — configuration constants.
+ */
+export {};
