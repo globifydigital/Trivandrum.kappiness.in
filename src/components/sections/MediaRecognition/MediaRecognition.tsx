@@ -301,7 +301,7 @@ export function MediaRecognition() {
                 Read Full Story
               </CTAButton>
               <CTAButton
-                href={`https://wa.me/${contact.whatsapp}`}
+                href={contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"

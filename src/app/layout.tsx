@@ -3,7 +3,9 @@ import { Fraunces, Inter } from "next/font/google";
 import {
   ConversionTracker,
   GoogleTagManagerNoScript,
+  MicrosoftClarity,
 } from "@/components/analytics";
+import { LeadConnectorChat } from "@/components/integrations/LeadConnectorChat/LeadConnectorChat";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -25,14 +27,14 @@ export const metadata: Metadata = {
   title: "Kappiness — Talk to a Licensed Online Psychologist in Kerala",
   description:
     "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing. Licensed psychologists. Same-day appointments.",
-  metadataBase: new URL("https://kappinessonline.com"),
+  metadataBase: new URL("https://onlineconsultation.kappiness.in"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Kappiness — Talk to a Licensed Online Psychologist in Kerala",
     description: "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing. Licensed psychologists.",
-    url: "https://kappinessonline.com",
+    url: "https://onlineconsultation.kappiness.in",
     siteName: "Kappiness",
     locale: "en_IN",
     type: "website",
@@ -55,8 +57,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
       <body className="bg-cream-base text-ink-900 font-sans antialiased" suppressHydrationWarning>
         <GoogleTagManagerNoScript />
-        {children}
         <ConversionTracker />
+        <MicrosoftClarity />
+        <LeadConnectorChat />
+        {children}
       </body>
     </html>
   );

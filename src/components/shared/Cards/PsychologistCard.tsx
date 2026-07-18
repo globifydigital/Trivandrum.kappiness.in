@@ -6,6 +6,7 @@ import { fadeInUpSm } from "@/animations/variants";
 import { Heart, BadgeCheck, Globe, Video, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { CTAButton } from "../CTAButton/CTAButton";
+import { track } from "@/lib/analytics";
 
 const MAX_VISIBLE_CHIPS = 4;
 
@@ -196,12 +197,21 @@ export function PsychologistCard({
         </div>
 
         <CTAButton
-          href="tel:+919656191761"
+          href="/booking"
           variant="primary"
           fullWidth
           trailingIcon={<ArrowRight strokeWidth={1.75} />}
+          onClick={() =>
+            track("book_consultation_click", {
+              location: "psychologists",
+              cta_label: "Book Consultation",
+              cta_type: "book",
+              destination: "/booking",
+              card_id: id,
+            })
+          }
         >
-          Call Now for Consultation
+          Book Consultation
         </CTAButton>
       </div>
     </motion.div>

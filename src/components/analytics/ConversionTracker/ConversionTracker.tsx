@@ -4,7 +4,6 @@ import { analyticsConfig } from "@/config/analytics";
 import { GoogleTagManager } from "../GoogleTagManager";
 import { GoogleAnalytics } from "../GoogleAnalytics";
 import { GoogleAds } from "../GoogleAds";
-import { MicrosoftClarity } from "../MicrosoftClarity";
 
 /**
  * ConversionTracker — mounts every analytics surface based on env config.
@@ -28,7 +27,6 @@ export function ConversionTracker() {
           <GoogleAds />
         </>
       )}
-      <MicrosoftClarity />
     </>
   );
 }

@@ -16,7 +16,7 @@ export function ServiceCard({
   icon,
   title,
   description,
-  href = "tel:+919656191761",
+  href = "/booking",
   className,
 }: ServiceCardProps) {
   return (

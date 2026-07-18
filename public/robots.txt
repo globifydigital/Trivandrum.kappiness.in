@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kappinessonline.com/sitemap.xml
+Sitemap: https://onlineconsultation.kappiness.in/sitemap.xml

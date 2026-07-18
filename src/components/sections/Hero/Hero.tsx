@@ -80,31 +80,26 @@ export function Hero() {
               className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4"
             >
               <CTAButton
-                href="tel:+919656191761"
+                href="/booking"
                 size="lg"
                 variant="primary"
-                leadingIcon={<Phone strokeWidth={1.75} className="text-[#42210B]" />}
+                leadingIcon={<CalendarCheck strokeWidth={1.75} className="text-[#42210B]" />}
                 trailingIcon={<ArrowRight strokeWidth={1.75} className="text-[#42210B]" />}
                 className="sm:min-w-[280px] !bg-[#EEDBC5] !text-[#42210B] hover:!bg-[#E5CDAF] !shadow-none"
                 onClick={() => {
-                  track("hero_cta_click", {
+                  track("book_consultation_click", {
                     location: "hero",
-                    cta_label: "Call Now for Consultation",
-                    cta_type: "phone",
-                    destination: "tel:+919656191761",
-                  });
-                  track("phone_click", {
-                    location: "hero",
-                    cta_label: "Call Now for Consultation",
-                    destination: "tel:+919656191761",
+                    cta_label: "Book Consultation",
+                    cta_type: "book",
+                    destination: "/booking",
                   });
                 }}
               >
-                Call Now for Consultation
+                Book Consultation
               </CTAButton>
 
               <a
-                href={`https://wa.me/${contact.whatsapp}`}
+                href={contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with us on WhatsApp"
@@ -113,12 +108,12 @@ export function Hero() {
                     location: "hero",
                     cta_label: "Chat on WhatsApp",
                     cta_type: "whatsapp",
-                    destination: `https://wa.me/${contact.whatsapp}`,
+                    destination: contact.whatsappHref,
                   });
                   track("whatsapp_click", {
                     location: "hero",
                     cta_label: "Chat on WhatsApp",
-                    destination: `https://wa.me/${contact.whatsapp}`,
+                    destination: contact.whatsappHref,
                   });
                 }}
                 className="group inline-flex items-center justify-center gap-2.5 h-14 px-10 rounded-full bg-transparent border border-cream-base/30 text-[17px] font-medium text-cream-50 transition-[background-color,border-color,transform] duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-cream-base hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-base sm:min-w-[240px]"

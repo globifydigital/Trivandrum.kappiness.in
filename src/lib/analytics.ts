@@ -13,7 +13,10 @@ export type EventName =
   | "featured_media_click"
   | "phone_click"
   | "form_submit"
-  | "booking_success";
+  | "booking_success"
+  | "chat_widget_loaded"
+  | "chat_widget_opened"
+  | "chat_widget_started";
 
 export type EventLocation =
   | "header"
@@ -28,7 +31,8 @@ export type EventLocation =
   | "media_recognition"
   | "issues"
   | "global_cta"
-  | "booking_form";
+  | "booking_form"
+  | "how_it_works";
 
 export type EventParams = {
   location?: EventLocation;

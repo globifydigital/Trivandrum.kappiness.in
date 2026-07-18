@@ -7,6 +7,7 @@ import { CTAButton } from "@/components/shared/CTAButton/CTAButton";
 import { servicesData } from "@/data/services";
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
 import { contact } from "@/config/site";
+import { track } from "@/lib/analytics";
 import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
 export function Services() {
@@ -37,7 +38,7 @@ export function Services() {
                 title={service.title}
                 description={service.description}
                 icon={<Icon />}
-                href="tel:+919656191761"
+                href="/booking"
               />
             );
           })}
@@ -62,14 +63,22 @@ export function Services() {
           
           <div className="relative z-10 flex flex-col sm:flex-row gap-4 w-full md:w-auto">
             <CTAButton
-              href="tel:+919656191761"
+              href="/booking"
               variant="primary"
-              leadingIcon={<Phone className="h-[18px] w-[18px]" />}
+              leadingIcon={<CalendarCheck className="h-[18px] w-[18px]" />}
+              onClick={() =>
+                track("book_consultation_click", {
+                  location: "services",
+                  cta_label: "Book Consultation",
+                  cta_type: "book",
+                  destination: "/booking",
+                })
+              }
             >
-              Call Now for Consultation
+              Book Consultation
             </CTAButton>
             <CTAButton
-              href={`https://wa.me/${contact.whatsapp}`}
+              href={contact.whatsappHref}
               variant="secondary"
               leadingIcon={<WhatsAppMark className="h-5 w-5" />}
             >

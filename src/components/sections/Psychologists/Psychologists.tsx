@@ -1,10 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
-import { HeartHandshake, ArrowRight, ShieldCheck, Lock, CalendarDays, User, Home, Phone } from "lucide-react";
+import { HeartHandshake, ArrowRight, ShieldCheck, Lock, CalendarDays, User, Home, Phone, CalendarCheck } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading/SectionHeading";
 import { PsychologistCard } from "@/components/shared/Cards/PsychologistCard";
 import { CTAButton } from "@/components/shared/CTAButton/CTAButton";
 import { psychologistsData } from "@/data/psychologists";
+import { track } from "@/lib/analytics";
 import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
 export function Psychologists() {
@@ -103,12 +104,20 @@ export function Psychologists() {
              <p className="font-sans text-[14px] text-ink-700 mb-5 text-center xl:text-left">We're here for you.</p>
              
              <CTAButton
-               href="tel:+919656191761"
+               href="/booking"
                variant="primary"
-               leadingIcon={<Phone className="h-5 w-5" strokeWidth={1.75} />}
+               leadingIcon={<CalendarCheck className="h-5 w-5" strokeWidth={1.75} />}
                trailingIcon={<ArrowRight strokeWidth={1.75} />}
+               onClick={() =>
+                 track("book_consultation_click", {
+                   location: "psychologists",
+                   cta_label: "Book Consultation",
+                   cta_type: "book",
+                   destination: "/booking",
+                 })
+               }
              >
-               Call Now for Consultation
+               Book Consultation
              </CTAButton>
           </div>
         </motion.div>

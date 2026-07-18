@@ -68,7 +68,7 @@ export function StickyMobileCTA() {
 
           {/* WhatsApp Button */}
           <a
-            href={`https://wa.me/${contact.whatsapp}`}
+            href={contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className={`flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-[#25D366] text-white font-medium text-[15px] shadow-md hover:bg-[#20ba5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${

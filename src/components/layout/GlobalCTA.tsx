@@ -7,6 +7,7 @@ import { fadeInUpSm, staggerContainerFast } from "@/animations/variants";
 import { CTAButton } from "@/components/shared/CTAButton/CTAButton";
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
 import { contact } from "@/config/site";
+import { track } from "@/lib/analytics";
 
 export function GlobalCTA() {
   return (
@@ -73,15 +74,23 @@ export function GlobalCTA() {
 
                 <div className="flex flex-col gap-3 mb-6">
                   <CTAButton
-                    href="tel:+919656191761"
+                    href="/booking"
                     variant="primary"
-                    leadingIcon={<Phone className="h-5 w-5" strokeWidth={1.75} />}
+                    leadingIcon={<CalendarCheck className="h-5 w-5" strokeWidth={1.75} />}
                     trailingIcon={<ArrowRight strokeWidth={1.75} />}
+                    onClick={() =>
+                      track("book_consultation_click", {
+                        location: "global_cta",
+                        cta_label: "Book Consultation",
+                        cta_type: "book",
+                        destination: "/booking",
+                      })
+                    }
                   >
-                    Call Now for Consultation
+                    Book Consultation
                   </CTAButton>
                   <CTAButton
-                    href={`https://wa.me/${contact.whatsapp}`}
+                    href={contact.whatsappHref}
                     variant="secondary"
                     leadingIcon={<WhatsAppMark className="h-5 w-5" />}
                   >

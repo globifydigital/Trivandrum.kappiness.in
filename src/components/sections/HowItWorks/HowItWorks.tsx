@@ -7,6 +7,7 @@ import { CTAButton } from "@/components/shared/CTAButton/CTAButton";
 import { howItWorksData } from "@/data/how-it-works";
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
 import { contact } from "@/config/site";
+import { track } from "@/lib/analytics";
 import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 import Image from "next/image";
 
@@ -75,14 +76,22 @@ export function HowItWorks() {
           {/* Middle: Buttons */}
           <div className="flex flex-col gap-3 w-full sm:w-auto shrink-0">
             <CTAButton
-              href="tel:+919656191761"
+              href="/booking"
               variant="primary"
-              leadingIcon={<Phone className="h-5 w-5" strokeWidth={1.75} />}
+              leadingIcon={<CalendarCheck className="h-5 w-5" strokeWidth={1.75} />}
+              onClick={() =>
+                track("book_consultation_click", {
+                  location: "how_it_works",
+                  cta_label: "Book Consultation",
+                  cta_type: "book",
+                  destination: "/booking",
+                })
+              }
             >
-              Call Now for Consultation
+              Book Consultation
             </CTAButton>
             <CTAButton
-              href={`https://wa.me/${contact.whatsapp}`}
+              href={contact.whatsappHref}
               variant="secondary"
               leadingIcon={<WhatsAppMark className="h-5 w-5" />}
             >

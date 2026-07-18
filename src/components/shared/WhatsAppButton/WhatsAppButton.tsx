@@ -16,7 +16,7 @@ export function WhatsAppButton() {
         }
       `}</style>
       <a
-        href={`https://wa.me/${contact.whatsapp}`}
+        href={contact.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

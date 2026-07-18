@@ -41,7 +41,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href={`https://wa.me/${contact.whatsapp}`}
+            href={contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
@@ -49,7 +49,7 @@ export function Header() {
               track("whatsapp_click", {
                 location: "header",
                 cta_label: "WhatsApp",
-                destination: `https://wa.me/${contact.whatsapp}`,
+                destination: contact.whatsappHref,
               })
             }
             className="hidden md:inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-transparent border border-cream-base/30 text-[15px] font-medium text-cream-50 transition-[background-color,border-color,transform] duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-cream-base hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-base"
@@ -73,7 +73,7 @@ export function Header() {
             }
           >
             <span className="hidden sm:inline">{nav.ctaLabel}</span>
-            <span className="inline sm:hidden">Call Now</span>
+            <span className="inline sm:hidden">Book Now</span>
           </CTAButton>
         </div>
       </div>
