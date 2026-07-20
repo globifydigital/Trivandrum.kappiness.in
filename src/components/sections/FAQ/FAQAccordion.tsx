@@ -79,7 +79,7 @@ const faqs = [
   {
     icon: Clock,
     question: "How do I book a session?",
-    answer: "Simply click on any 'Book Consultation' button, choose a psychologist, select a time that works for you, and complete the booking process. You'll receive a confirmation email with the session link.",
+    answer: "Simply click on any 'Call Now' or 'WhatsApp' button to connect directly with our team and schedule your session at a time that works for you.",
   },
   {
     icon: Laptop,

@@ -80,22 +80,22 @@ export function Hero() {
               className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4"
             >
               <CTAButton
-                href="/booking"
+                href={`tel:${contact.phone}`}
                 size="lg"
                 variant="primary"
-                leadingIcon={<CalendarCheck strokeWidth={1.75} className="text-[#42210B]" />}
+                leadingIcon={<Phone strokeWidth={1.75} className="text-[#42210B]" />}
                 trailingIcon={<ArrowRight strokeWidth={1.75} className="text-[#42210B]" />}
                 className="sm:min-w-[280px] !bg-[#EEDBC5] !text-[#42210B] hover:!bg-[#E5CDAF] !shadow-none"
                 onClick={() => {
-                  track("book_consultation_click", {
+                  track("phone_click", {
                     location: "hero",
-                    cta_label: "Book Consultation",
-                    cta_type: "book",
-                    destination: "/booking",
+                    cta_label: "Call Now",
+                    cta_type: "phone",
+                    destination: `tel:${contact.phone}`,
                   });
                 }}
               >
-                Book Consultation
+                Call Now
               </CTAButton>
 
               <a

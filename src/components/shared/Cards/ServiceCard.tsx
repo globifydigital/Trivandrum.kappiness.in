@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { fadeInUpSm } from "@/animations/variants";
 
+import { contact } from "@/config/site";
+
 interface ServiceCardProps {
   icon: ReactNode;
   title: string;
@@ -16,7 +18,7 @@ export function ServiceCard({
   icon,
   title,
   description,
-  href = "/booking",
+  href = `tel:${contact.phone}`,
   className,
 }: ServiceCardProps) {
   return (

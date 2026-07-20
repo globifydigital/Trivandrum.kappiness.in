@@ -94,13 +94,13 @@ export function ContactPageContent() {
                           <MessageSquare className="h-4.5 w-4.5" />
                           <span>WhatsApp Chat</span>
                         </a>
-                        {/* Book CTA */}
+                        {/* Call Now CTA */}
                         <a
-                          href="/booking"
+                          href={`tel:${contact.phone}`}
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-500 text-white text-xs font-semibold hover:bg-sage-600 transition-all active:scale-[0.98]"
                         >
-                          <Calendar className="h-4.5 w-4.5" />
-                          <span>Book Session</span>
+                          <Phone className="h-4.5 w-4.5" />
+                          <span>Call Now</span>
                         </a>
                       </div>
                     </div>

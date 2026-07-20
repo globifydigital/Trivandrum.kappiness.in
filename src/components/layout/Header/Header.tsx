@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { Phone } from "lucide-react";
 import { CTAButton } from "@/components/shared/CTAButton";
 import KappinessLogo from "@/components/icons/custom/KappinessLogo";
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
@@ -62,18 +63,18 @@ export function Header() {
             href={nav.ctaHref}
             size="md"
             variant="primary"
+            leadingIcon={<Phone className="h-4 w-4 text-[#42210B]" strokeWidth={2} />}
             className="!px-4 sm:!px-7 !bg-[#EEDBC5] !text-[#42210B] hover:!bg-[#E5CDAF] !shadow-none whitespace-nowrap text-sm sm:text-base"
             onClick={() =>
-              track("book_consultation_click", {
+              track("phone_click", {
                 location: "header",
                 cta_label: nav.ctaLabel,
-                cta_type: "book",
+                cta_type: "phone",
                 destination: nav.ctaHref,
               })
             }
           >
-            <span className="hidden sm:inline">{nav.ctaLabel}</span>
-            <span className="inline sm:hidden">Book Now</span>
+            <span>{nav.ctaLabel}</span>
           </CTAButton>
         </div>
       </div>

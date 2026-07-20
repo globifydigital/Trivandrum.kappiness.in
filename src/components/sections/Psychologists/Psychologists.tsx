@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading/SectionHeadin
 import { PsychologistCard } from "@/components/shared/Cards/PsychologistCard";
 import { CTAButton } from "@/components/shared/CTAButton/CTAButton";
 import { psychologistsData } from "@/data/psychologists";
+import { contact } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
@@ -104,20 +105,20 @@ export function Psychologists() {
              <p className="font-sans text-[14px] text-ink-700 mb-5 text-center xl:text-left">We're here for you.</p>
              
              <CTAButton
-               href="/booking"
+               href={`tel:${contact.phone}`}
                variant="primary"
-               leadingIcon={<CalendarCheck className="h-5 w-5" strokeWidth={1.75} />}
+               leadingIcon={<Phone className="h-5 w-5" strokeWidth={1.75} />}
                trailingIcon={<ArrowRight strokeWidth={1.75} />}
                onClick={() =>
-                 track("book_consultation_click", {
+                 track("phone_click", {
                    location: "psychologists",
-                   cta_label: "Book Consultation",
-                   cta_type: "book",
-                   destination: "/booking",
+                   cta_label: "Call Now",
+                   cta_type: "phone",
+                   destination: `tel:${contact.phone}`,
                  })
                }
              >
-               Book Consultation
+               Call Now
              </CTAButton>
           </div>
         </motion.div>

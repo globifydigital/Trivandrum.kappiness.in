@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeInUpSm } from "@/animations/variants";
-import { Heart, BadgeCheck, Globe, Video, ArrowRight } from "lucide-react";
+import { Heart, BadgeCheck, Globe, Video } from "lucide-react";
 import Image from "next/image";
-import { CTAButton } from "../CTAButton/CTAButton";
+import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
+import { contact } from "@/config/site";
 import { track } from "@/lib/analytics";
 
 const MAX_VISIBLE_CHIPS = 4;
@@ -196,23 +197,25 @@ export function PsychologistCard({
           )}
         </div>
 
-        <CTAButton
-          href="/booking"
-          variant="primary"
-          fullWidth
-          trailingIcon={<ArrowRight strokeWidth={1.75} />}
+        <a
+          href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hi, I would like to consult with ${name}.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() =>
-            track("book_consultation_click", {
+            track("whatsapp_click", {
               location: "psychologists",
-              cta_label: "Book Consultation",
-              cta_type: "book",
-              destination: "/booking",
+              cta_label: "Chat on WhatsApp",
+              cta_type: "whatsapp",
+              destination: contact.whatsappHref,
               card_id: id,
+              psychologist_name: name,
             })
           }
+          className="inline-flex items-center justify-center gap-2.5 w-full h-12 px-6 rounded-full bg-[#25D366] text-white font-medium text-[15px] shadow-sm hover:bg-[#20ba5a] active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
         >
-          Book Consultation
-        </CTAButton>
+          <WhatsAppMark className="h-5 w-5 text-white fill-white" />
+          <span>Chat on WhatsApp</span>
+        </a>
       </div>
     </motion.div>
   );

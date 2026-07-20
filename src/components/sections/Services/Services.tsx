@@ -38,7 +38,7 @@ export function Services() {
                 title={service.title}
                 description={service.description}
                 icon={<Icon />}
-                href="/booking"
+                href={`tel:${contact.phone}`}
               />
             );
           })}
@@ -63,19 +63,19 @@ export function Services() {
           
           <div className="relative z-10 flex flex-col sm:flex-row gap-4 w-full md:w-auto">
             <CTAButton
-              href="/booking"
+              href={`tel:${contact.phone}`}
               variant="primary"
-              leadingIcon={<CalendarCheck className="h-[18px] w-[18px]" />}
+              leadingIcon={<Phone className="h-[18px] w-[18px]" strokeWidth={1.75} />}
               onClick={() =>
-                track("book_consultation_click", {
+                track("phone_click", {
                   location: "services",
-                  cta_label: "Book Consultation",
-                  cta_type: "book",
-                  destination: "/booking",
+                  cta_label: "Call Now",
+                  cta_type: "phone",
+                  destination: `tel:${contact.phone}`,
                 })
               }
             >
-              Book Consultation
+              Call Now
             </CTAButton>
             <CTAButton
               href={contact.whatsappHref}

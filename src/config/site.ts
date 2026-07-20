@@ -32,6 +32,6 @@ export const nav = {
     { label: "FAQ", href: "/#faq" },
     { label: "About Us", href: "/#why-kappiness" },
   ],
-  ctaLabel: "Book Consultation",
-  ctaHref: "/booking",
+  ctaLabel: "Call Now",
+  ctaHref: `tel:${contact.phone}`,
 } as const;
