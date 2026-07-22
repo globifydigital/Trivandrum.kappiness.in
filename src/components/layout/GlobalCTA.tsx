@@ -93,6 +93,14 @@ export function GlobalCTA() {
                     href={contact.whatsappHref}
                     variant="secondary"
                     leadingIcon={<WhatsAppMark className="h-5 w-5" />}
+                    onClick={() =>
+                      track("whatsapp_click", {
+                        location: "global_cta",
+                        cta_label: "Chat on WhatsApp",
+                        cta_type: "whatsapp",
+                        destination: contact.whatsappHref,
+                      })
+                    }
                   >
                     Chat on WhatsApp
                   </CTAButton>

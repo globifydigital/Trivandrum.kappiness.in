@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading/SectionHeadin
 import { CTAButton } from "@/components/shared/CTAButton";
 import { contact } from "@/config/site";
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
+import { track } from "@/lib/analytics";
 
 interface VideoCard {
   id: string;
@@ -306,6 +307,14 @@ export function MediaRecognition() {
                 rel="noopener noreferrer"
                 variant="secondary"
                 leadingIcon={<WhatsAppMark className="h-5 w-5" />}
+                onClick={() =>
+                  track("whatsapp_click", {
+                    location: "media_recognition",
+                    cta_label: "Chat on WhatsApp",
+                    cta_type: "whatsapp",
+                    destination: contact.whatsappHref,
+                  })
+                }
               >
                 Chat on WhatsApp
               </CTAButton>

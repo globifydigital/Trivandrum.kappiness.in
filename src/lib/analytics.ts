@@ -113,6 +113,15 @@ export function track(event: EventName, params: EventParams = {}): void {
     _ts: Date.now(),
   });
 
+  // Call gtag directly if standalone GA4 is loaded (no GTM configured)
+  const hasGTM = Boolean(analyticsConfig.gtmId);
+  if (!hasGTM && typeof window.gtag === "function" && analyticsConfig.ga4Id) {
+    window.gtag("event", event, {
+      ...params,
+      send_to: analyticsConfig.ga4Id,
+    });
+  }
+
   reportToClarity(event, params);
 }
 
@@ -199,6 +208,15 @@ export async function trackConversion(
       value: rest.value,
       currency: rest.currency ?? "INR",
       transaction_id: rest.transaction_id,
+    });
+  }
+
+  // Also send to GA4 direct if GTM is not configured
+  const hasGTM = Boolean(analyticsConfig.gtmId);
+  if (!hasGTM && typeof window.gtag === "function" && analyticsConfig.ga4Id) {
+    window.gtag("event", event, {
+      ...rest,
+      send_to: analyticsConfig.ga4Id,
     });
   }
 

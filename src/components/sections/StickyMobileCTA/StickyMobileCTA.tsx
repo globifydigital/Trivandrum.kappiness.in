@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
 import { contact } from "@/config/site";
+import { track } from "@/lib/analytics";
 
 export function StickyMobileCTA() {
   const [shouldShow, setShouldShow] = useState(false);
@@ -60,6 +61,14 @@ export function StickyMobileCTA() {
           {/* Call Now Button */}
           <a
             href={`tel:${contact.phone}`}
+            onClick={() =>
+              track("phone_click", {
+                location: "sticky_mobile",
+                cta_label: "Call Now",
+                cta_type: "phone",
+                destination: `tel:${contact.phone}`,
+              })
+            }
             className="flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-full border border-sage-300 bg-white text-ink-900 font-medium text-[15px] shadow-sm hover:bg-sage-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2"
           >
             <Phone className="h-4.5 w-4.5 text-ink-700 stroke-[1.75]" />
@@ -71,6 +80,14 @@ export function StickyMobileCTA() {
             href={contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              track("whatsapp_click", {
+                location: "sticky_mobile",
+                cta_label: "WhatsApp",
+                cta_type: "whatsapp",
+                destination: contact.whatsappHref,
+              })
+            }
             className={`flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-[#25D366] text-white font-medium text-[15px] shadow-md hover:bg-[#20ba5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${
               pulse ? "whatsapp-sticky-pulse" : ""
             }`}

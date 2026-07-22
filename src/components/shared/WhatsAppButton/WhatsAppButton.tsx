@@ -2,6 +2,7 @@
 
 import WhatsAppMark from "@/components/icons/custom/WhatsAppMark";
 import { contact } from "@/config/site";
+import { track } from "@/lib/analytics";
 
 export function WhatsAppButton() {
   return (
@@ -20,6 +21,14 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
+        onClick={() =>
+          track("whatsapp_click", {
+            location: "sticky_mobile",
+            cta_label: "Floating WhatsApp",
+            cta_type: "whatsapp",
+            destination: contact.whatsappHref,
+          })
+        }
         className="whatsapp-float-btn opacity-0 fixed right-6 bottom-24 md:bottom-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/15 transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-[#20ba5a] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
       >
         <WhatsAppMark className="h-7 w-7 text-white fill-white" />
