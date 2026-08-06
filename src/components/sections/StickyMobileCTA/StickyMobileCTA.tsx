@@ -53,7 +53,7 @@ export function StickyMobileCTA() {
         }
       `}</style>
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 md:hidden px-4 py-4 bg-cream-base/85 backdrop-blur-[12px] backdrop-saturate-[140%] border-t border-white/60 shadow-[0_-4px_24px_rgba(0,0,0,0.04)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+        className={`fixed bottom-0 left-0 right-0 z-40 md:hidden px-4 py-4 bg-cream-base/85 backdrop-blur-[12px] backdrop-saturate-[140%] border-t border-white/60 shadow-[0_-4px_24px_rgba(0,0,0,0.04)] transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           shouldShow ? "translate-y-0" : "translate-y-full"
         }`}
       >

@@ -78,7 +78,7 @@ export function PrivacyPolicyContent() {
   }, []);
 
   return (
-    <main className="relative min-h-dvh bg-cream-base text-ink-700 font-sans selection:bg-clay-100 selection:text-clay-700">
+    <main id="main-content" className="relative min-h-dvh bg-cream-base text-ink-700 font-sans selection:bg-clay-100 selection:text-clay-700">
       {/* Dark Header Wrapper */}
       <div className="bg-gradient-to-b from-[#6B3A2A] to-[#42210B]">
         <Header />
@@ -290,7 +290,7 @@ export function PrivacyPolicyContent() {
                   </p>
                   
                   {/* Confidentiality Callout Box */}
-                  <div className="bg-sage-50 border-l-4 border-sage-500 rounded-r-2xl p-6 my-6 shadow-sm">
+                  <div className="bg-sage-50/40 border border-sage-200/80 rounded-2xl p-6 my-6 shadow-[var(--shadow-card-rest)]">
                     <h4 className="font-display font-medium text-sage-800 text-lg mb-2 flex items-center gap-2">
                       <Lock className="h-5 w-5 text-sage-600 animate-pulse" />
                       <span>Confidentiality Guarantee</span>
@@ -424,7 +424,7 @@ export function PrivacyPolicyContent() {
                   </p>
                   
                   {/* Google Ads Compliance Box */}
-                  <div className="bg-clay-50 border-l-4 border-clay-500 rounded-r-2xl p-6 my-6 shadow-sm">
+                  <div className="bg-clay-50/40 border border-clay-200/80 rounded-2xl p-6 my-6 shadow-[var(--shadow-card-rest)]">
                     <h4 className="font-display font-medium text-clay-700 text-lg mb-2 flex items-center gap-2">
                       <Shield className="h-5 w-5 text-clay-600" />
                       <span>Google Ads Health Policy Compliance</span>
@@ -460,7 +460,7 @@ export function PrivacyPolicyContent() {
                   </p>
                   
                   {/* Microsoft Clarity Privacy Box */}
-                  <div className="bg-sage-50 border-l-4 border-sage-500 rounded-r-2xl p-6 my-6 shadow-sm">
+                  <div className="bg-sage-50/40 border border-sage-200/80 rounded-2xl p-6 my-6 shadow-[var(--shadow-card-rest)]">
                     <h4 className="font-display font-medium text-sage-800 text-lg mb-2 flex items-center gap-2">
                       <Video className="h-5 w-5 text-sage-600" />
                       <span>Therapy Session Privacy Note</span>

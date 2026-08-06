@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-07T00:32:00Z",
+  "title": "Design System: Kappiness",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Sage Green",
+        "canonical": "oklch(56.7% 0.12 145)",
+        "tonalRamp": ["#284022", "#365632", "#476B3F", "#5B8250", "#7FA275", "#A5BE9B", "#C6D6BF", "#EFF4EC"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Clay Terracotta",
+        "canonical": "oklch(48.2% 0.16 38)",
+        "tonalRamp": ["#5C2B12", "#7C3A1B", "#A0512E", "#C67854", "#DFA07E", "#EBBFA5", "#F5DBCC", "#FBF0E8"]
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Warm Gold",
+        "canonical": "oklch(62% 0.15 85)",
+        "tonalRamp": ["#C68A2E", "#D9A24C"]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Cream Base",
+        "canonical": "oklch(97.5% 0.01 80)",
+        "tonalRamp": ["#F0E9DA", "#F5EFE4", "#FBF7F0", "#FFFFFF"]
+      },
+      "neutral-text": {
+        "role": "neutral",
+        "displayName": "Ink Dark",
+        "canonical": "oklch(22% 0.02 150)",
+        "tonalRamp": ["#1F2A24", "#2E3A33", "#4A5550", "#7A857F", "#A0AAA5", "#C0C7C3", "#D4DAD6"]
+      },
+      "whatsapp": {
+        "role": "accent",
+        "displayName": "WhatsApp Green",
+        "canonical": "rgba(37, 211, 102, 0.6)",
+        "tonalRamp": ["#25D366"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Serif",
+        "purpose": "Used for hero and main page section headings to convey personality and editorial weight."
+      },
+      "body": {
+        "displayName": "Body Sans",
+        "purpose": "Used for paragraphs, description text, and list contents to ensure crisp, screen-optimized readability."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px rgba(31, 42, 36, 0.04), 0 8px 20px -12px rgba(31, 42, 36, 0.10)",
+        "purpose": "Rest state for interactive cards resting on the cream base background."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 4px 8px rgba(31, 42, 36, 0.06), 0 24px 48px -16px rgba(31, 42, 36, 0.14)",
+        "purpose": "Hover lift state for cards, creating a soft shadow response."
+      },
+      {
+        "name": "cta-rest",
+        "value": "0 1px 2px rgba(31, 42, 36, 0.08), 0 10px 24px -8px rgba(160, 81, 46, 0.38)",
+        "purpose": "Warm terracotta shadow giving the primary CTA button a soft glow."
+      },
+      {
+        "name": "cta-hover",
+        "value": "0 2px 4px rgba(31, 42, 36, 0.10), 0 16px 32px -8px rgba(160, 81, 46, 0.48)",
+        "purpose": "Interactive hover state shadow for the primary CTA button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "smooth-standard",
+        "value": "180ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Standard transitions for hovers, scale changes, and interactive components."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action trigger for bookings and calls, styled in warm terracotta.",
+      "html": "<button class=\"ds-btn-primary\">Book a Session</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; background-color: #A0512E; color: #FBF7F0; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 16px; height: 48px; padding: 0 32px; border: none; border-radius: 9999px; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 42, 36, 0.08), 0 10px 24px -8px rgba(160, 81, 46, 0.38); transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; } .ds-btn-primary:hover { background-color: #7C3A1B; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(31, 42, 36, 0.10), 0 16px 32px -8px rgba(160, 81, 46, 0.48); } .ds-btn-primary:active { background-color: #5C2B12; transform: translateY(0); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Used for supporting triggers or secondary navigation.",
+      "html": "<button class=\"ds-btn-secondary\">Learn More</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; background-color: #FBF7F0; color: #1F2A24; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 16px; height: 48px; padding: 0 32px; border: 1px solid #C6D6BF; border-radius: 9999px; cursor: pointer; box-shadow: 0 1px 2px rgba(31, 42, 36, 0.04); transition: border-color 180ms ease, background-color 180ms ease; } .ds-btn-secondary:hover { border-color: #5B8250; background-color: #EFF4EC; } .ds-btn-secondary:active { background-color: #E1EADD; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "description": "Standard container for presenting mental health support programs.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg></div><h3 class=\"ds-card-title\">Anxiety Support</h3><p class=\"ds-card-desc\">Work through racing thoughts, panic, and stress with certified specialists in Kerala.</p></div>",
+      "css": ".ds-card { display: flex; flex-direction: column; padding: 24px; border-radius: 24px; background-color: #FFFFFF; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(31, 42, 36, 0.04), 0 8px 20px -12px rgba(31, 42, 36, 0.10); transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1), border-color 300ms cubic-bezier(0.4, 0, 0.2, 1); max-width: 320px; text-align: left; } .ds-card:hover { transform: translateY(-4px); box-shadow: 0 4px 8px rgba(31, 42, 36, 0.06), 0 24px 48px -16px rgba(31, 42, 36, 0.14); border-color: #C6D6BF; } .ds-card-icon { display: flex; height: 48px; width: 48px; align-items: center; justify-content: center; border-radius: 9999px; background-color: #FBF7F0; border: 1px solid #F5EFE4; color: #A0512E; margin-bottom: 20px; transition: background-color 300ms, border-color 300ms, color 300ms; } .ds-card:hover .ds-card-icon { background-color: #EFF4EC; border-color: #C6D6BF; color: #5B8250; } .ds-card-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; color: #1F2A24; margin: 0 0 8px 0; line-height: 1.2; } .ds-card-desc { font-family: 'Inter', sans-serif; font-size: 15px; color: #4A5550; margin: 0; line-height: 1.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fort Kochi Sanctuary",
+    "overview": "Kappiness is a warm, quiet, editorial space designed for someone in Kerala who is anxious or seeking help. The interface rejects cold hospital layouts or hyper-corporate mental-health SaaS patterns in favor of a soothing, deeply human editorial experience. The aesthetic mimics a well-lit boutique clinic in Fort Kochi: warm cream walls, soft green foliage, matte terracotta accents, and elegant editorial layouts.",
+    "keyCharacteristics": [
+      "Warm neutral base colors paired with soft sage and organic clay/terracotta accents.",
+      "Classic display serif typography combined with a clean sans-serif for high readability.",
+      "Pill-shaped and generous rounded corners that feel soft and inviting rather than clinical.",
+      "Subtle, organic layout asymmetry and ambient shadows that suggest natural light."
+    ],
+    "rules": [
+      {
+        "name": "The Clay Highlight Rule",
+        "body": "The clay accent color is reserved strictly for primary buttons and high-intent contact triggers. No more than one clay element should dominate any viewport.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Pure-White Rule",
+        "body": "Pure white (#FFFFFF) is never used as a page background; it may only appear on foreground content cards to create layered depth.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ambient Ambient Rule",
+        "body": "Shadows must simulate soft, natural overhead lighting. Avoid dark, high-contrast, or colorful neon shadow glows (except for the warm terracotta glow on CTA buttons).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do maintain at least 80px to 120px vertical padding between landing page sections.",
+      "Do left-align displays and text blocks by default, especially on desktop views.",
+      "Do use real photos of Malayali therapists to establish human trust."
+    ],
+    "donts": [
+      "Don't use generic stock photography showing stethoscopes, sterile clinics, or corporate cartoon characters.",
+      "Don't use sharp, non-rounded edges (e.g., 0px or 4px radius) for prominent content cards or buttons.",
+      "Don't add intense, fast, or bouncy micro-animations. All transitions must be smooth and calm (using a standard duration of 180ms to 300ms)."
+    ]
+  }
+}

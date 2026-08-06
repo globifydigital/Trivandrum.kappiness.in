@@ -150,7 +150,7 @@ export function ContactForm() {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 p-3.5 bg-clay-50 text-clay-700 border-l-4 border-clay-500 rounded-r-xl text-sm font-medium"
+                className="flex items-center gap-2.5 p-3.5 bg-clay-50/50 text-clay-700 border border-clay-200 rounded-xl text-sm font-medium"
               >
                 <AlertCircle className="h-4.5 w-4.5 shrink-0" />
                 <span>{validationError}</span>
@@ -162,7 +162,7 @@ export function ContactForm() {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 p-3.5 bg-clay-50 text-clay-700 border-l-4 border-clay-500 rounded-r-xl text-sm font-medium"
+                className="flex items-center gap-2.5 p-3.5 bg-clay-50/50 text-clay-700 border border-clay-200 rounded-xl text-sm font-medium"
               >
                 <AlertCircle className="h-4.5 w-4.5 shrink-0" />
                 <span>Something went wrong. Please try again or call support.</span>

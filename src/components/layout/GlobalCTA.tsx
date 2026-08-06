@@ -60,7 +60,7 @@ export function GlobalCTA() {
               <motion.div variants={fadeInUpSm}>
                 <div className="flex items-start gap-4 mb-6">
                    <div className="h-12 w-12 rounded-full bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
-                     <Phone className="h-6 w-6 text-[#25D366]" strokeWidth={1.5} />
+                     <Phone className="h-6 w-6 text-clay-500" strokeWidth={1.5} />
                    </div>
                    <div>
                      <h3 className="font-sans text-[18px] text-ink-900 font-medium mb-1">

@@ -56,6 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
       <body className="bg-cream-base text-ink-900 font-sans antialiased" suppressHydrationWarning>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-clay-500 focus:text-cream-base focus:rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sage-500 focus:ring-offset-cream-base"
+        >
+          Skip to main content
+        </a>
         <GoogleTagManagerNoScript />
         <ConversionTracker />
         <MicrosoftClarity />

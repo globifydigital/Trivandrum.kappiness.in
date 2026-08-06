@@ -97,9 +97,9 @@ export function Hero({
                 href={`tel:${contact.phone}`}
                 size="lg"
                 variant="primary"
-                leadingIcon={<Phone strokeWidth={1.75} className="text-[#42210B]" />}
-                trailingIcon={<ArrowRight strokeWidth={1.75} className="text-[#42210B]" />}
-                className="sm:min-w-[280px] !bg-[#EEDBC5] !text-[#42210B] hover:!bg-[#E5CDAF] !shadow-none"
+                leadingIcon={<Phone strokeWidth={1.75} className="text-clay-700" />}
+                trailingIcon={<ArrowRight strokeWidth={1.75} className="text-clay-700" />}
+                className="sm:min-w-[280px] !bg-clay-100 !text-clay-700 hover:!bg-clay-200 !shadow-none"
                 onClick={() => {
                   track("phone_click", {
                     location: "hero",

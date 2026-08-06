@@ -63,8 +63,8 @@ export function Header() {
             href={nav.ctaHref}
             size="md"
             variant="primary"
-            leadingIcon={<Phone className="h-4 w-4 text-[#42210B]" strokeWidth={2} />}
-            className="!px-4 sm:!px-7 !bg-[#EEDBC5] !text-[#42210B] hover:!bg-[#E5CDAF] !shadow-none whitespace-nowrap text-sm sm:text-base"
+            leadingIcon={<Phone className="h-4 w-4 text-clay-700" strokeWidth={2} />}
+            className="!px-4 sm:!px-7 !bg-clay-100 !text-clay-700 hover:!bg-clay-200 !shadow-none whitespace-nowrap text-sm sm:text-base"
             onClick={() =>
               track("phone_click", {
                 location: "header",

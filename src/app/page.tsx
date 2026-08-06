@@ -17,7 +17,7 @@ import { ClinicSpace } from "@/components/sections/ClinicSpace/ClinicSpace";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-dvh bg-cream-base text-ink-900">
+    <main id="main-content" className="relative min-h-dvh bg-cream-base text-ink-900">
       <div className="bg-gradient-to-b from-[#6B3A2A] to-[#42210B] pb-16 lg:pb-24">
         <Header />
         <Hero

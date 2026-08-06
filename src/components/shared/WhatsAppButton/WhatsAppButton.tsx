@@ -13,7 +13,7 @@ export function WhatsAppButton() {
           100% { transform: scale(1); opacity: 1; }
         }
         .whatsapp-float-btn {
-          animation: whatsappPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s forwards;
+          animation: whatsappPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
         }
       `}</style>
       <a

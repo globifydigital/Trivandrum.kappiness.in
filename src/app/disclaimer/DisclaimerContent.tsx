@@ -63,7 +63,7 @@ export function DisclaimerContent() {
   }, []);
 
   return (
-    <main className="relative min-h-dvh bg-cream-base text-ink-700 font-sans selection:bg-clay-100 selection:text-clay-700">
+    <main id="main-content" className="relative min-h-dvh bg-cream-base text-ink-700 font-sans selection:bg-clay-100 selection:text-clay-700">
       {/* Dark Header Wrapper */}
       <div className="bg-gradient-to-b from-[#6B3A2A] to-[#42210B]">
         <Header />
@@ -210,9 +210,9 @@ export function DisclaimerContent() {
                 <div className="space-y-4 text-base sm:text-lg leading-[1.65]">
                   
                   {/* Emergency Critical Box */}
-                  <div className="bg-clay-50 border-l-4 border-clay-500 rounded-r-2xl p-6 my-6 shadow-sm">
+                  <div className="bg-clay-50/40 border border-clay-200/80 rounded-2xl p-6 my-6 shadow-[var(--shadow-card-rest)]">
                     <h4 className="font-display font-medium text-clay-700 text-lg mb-3 flex items-center gap-2">
-                      <AlertTriangle className="h-6 w-6 text-clay-600 animate-bounce" />
+                      <AlertTriangle className="h-6 w-6 text-clay-600" />
                       <span>Action Required in Emergencies</span>
                     </h4>
                     <p className="text-sm text-ink-800 leading-relaxed font-sans mb-3 font-medium">

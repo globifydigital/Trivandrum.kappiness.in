@@ -21,7 +21,7 @@ import { fadeInUp, fadeInUpSm, staggerContainerFast } from "@/animations/variant
 
 export function ContactPageContent() {
   return (
-    <main className="relative min-h-dvh bg-cream-base text-ink-700 font-sans selection:bg-clay-100 selection:text-clay-700">
+    <main id="main-content" className="relative min-h-dvh bg-cream-base text-ink-700 font-sans selection:bg-clay-100 selection:text-clay-700">
       {/* Dark Header Wrapper */}
       <div className="bg-gradient-to-b from-[#6B3A2A] to-[#42210B] pb-4">
         <Header />

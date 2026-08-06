@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function BookingPage() {
   return (
-    <main className="relative min-h-dvh bg-cream-base text-ink-900">
+    <main id="main-content" className="relative min-h-dvh bg-cream-base text-ink-900">
       {/* Header on the site's dark gradient — matches home page treatment */}
       <div className="bg-gradient-to-b from-[#6B3A2A] to-[#42210B]">
         <Header />

@@ -1,5 +1,5 @@
 export { Hero } from "./Hero";
-export { TrustBar, StatsBar } from "./TrustBar";
+export { TrustBar } from "./TrustBar";
 export { Services } from "./Services";
 export { HowItWorks } from "./HowItWorks";
 export { Psychologists } from "./Psychologists";
@@ -13,7 +13,4 @@ export { WhyKappiness } from "./WhyKappiness";
 export { Comparison } from "./Comparison";
 export { Guarantee } from "./Guarantee";
 export { MediaRecognition } from "./MediaRecognition/MediaRecognition";
-export { ClinicSpace } from "./ClinicSpace/ClinicSpace";
-export { ServiceDetails } from "./Services/ServiceDetails";
 export { CounsellingModes } from "./CounsellingModes/CounsellingModes";
-
