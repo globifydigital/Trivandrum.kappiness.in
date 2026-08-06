@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Kappiness",
   tagline: "COUNSELLING  |  WELLNESS  |  YOU",
-  url: "https://onlineconsultation.kappiness.in",
+  url: "https://trivandrum.kappiness.in",
   description:
-    "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing.",
+    "In-person and offline counselling in Trivandrum. Licensed psychologists in Vazhuthacaud for anxiety, depression, marriage counselling, and child therapy.",
 } as const;
 
 const WHATSAPP_NUMBER = "919656191761";

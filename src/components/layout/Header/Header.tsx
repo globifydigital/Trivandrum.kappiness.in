@@ -22,7 +22,7 @@ export function Header() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-6 py-6 lg:px-12 lg:py-7">
         <Link
           href="/"
-          aria-label="Kappiness — Home"
+          aria-label="Kappiness - Home"
           className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-base rounded-md"
         >
           <KappinessLogo className="h-20 sm:h-28 w-auto" />

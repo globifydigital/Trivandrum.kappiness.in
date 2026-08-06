@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://onlineconsultation.kappiness.in";
+  const baseUrl = "https://trivandrum.kappiness.in";
+
   
   const routes = [
     "",
@@ -10,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/online-counselling-kerala",
     "/online-psychologist-kerala",
     "/relationship-counselling-kerala",
+    "/psychologist-trivandrum",
+    "/couple-counselling-trivandrum",
+    "/child-psychologist-trivandrum",
+    "/depression-anxiety-counselling-trivandrum",
+    "/family-counselling-trivandrum",
     "/thank-you",
     "/privacy-policy",
     "/terms-of-service",

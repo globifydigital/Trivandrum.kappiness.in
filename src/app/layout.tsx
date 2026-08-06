@@ -24,16 +24,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kappiness — Talk to a Licensed Online Psychologist in Kerala",
+  title: "Psychologist in Trivandrum - In-Person Counselling | Kappiness",
   description:
-    "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing. Licensed psychologists. Same-day appointments.",
+    "In-person and offline counselling in Trivandrum. Licensed psychologists in Vazhuthacaud for anxiety, depression, marriage counselling, family therapy, and child psychology.",
   metadataBase: new URL("https://onlineconsultation.kappiness.in"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Kappiness — Talk to a Licensed Online Psychologist in Kerala",
-    description: "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing. Licensed psychologists.",
+    title: "Psychologist in Trivandrum - In-Person Counselling | Kappiness",
+    description: "In-person and offline counselling in Trivandrum. Licensed psychologists in Vazhuthacaud for anxiety, depression, marriage counselling, family therapy, and child psychology.",
     url: "https://onlineconsultation.kappiness.in",
     siteName: "Kappiness",
     locale: "en_IN",
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kappiness — Talk to a Licensed Online Psychologist in Kerala",
-    description: "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing. Licensed psychologists.",
+    title: "Psychologist in Trivandrum - In-Person Counselling | Kappiness",
+    description: "In-person and offline counselling in Trivandrum. Licensed psychologists in Vazhuthacaud for anxiety, depression, marriage counselling, family therapy, and child psychology.",
   },
 };
 

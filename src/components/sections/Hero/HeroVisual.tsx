@@ -9,7 +9,15 @@ import {
 } from "@/animations/variants";
 import { FloatingCard } from "./FloatingCard";
 
-export function HeroVisual() {
+export function HeroVisual({
+  imageSrc = "/images/hero/hero-therapist-primary.png",
+  altText = "A licensed Kappiness psychologist smiling and waving during an online counselling session in Kerala",
+  showFloatingCards = true,
+}: {
+  imageSrc?: string;
+  altText?: string;
+  showFloatingCards?: boolean;
+}) {
   return (
     <div className="relative mx-auto w-full max-w-[620px] lg:max-w-none flex items-center justify-center">
       {/* Large circle behind portrait */}
@@ -26,8 +34,8 @@ export function HeroVisual() {
         className="relative aspect-square w-[90%]"
       >
         <Image
-          src="/images/hero/hero-therapist-primary.png"
-          alt="A licensed Kappiness psychologist smiling and waving during an online counselling session in Kerala"
+          src={imageSrc}
+          alt={altText}
           fill
           priority
           sizes="(min-width: 1024px) 620px, 90vw"
@@ -40,7 +48,7 @@ export function HeroVisual() {
         variants={staggerContainerFloating}
         initial="hidden"
         animate="visible"
-        className="pointer-events-none absolute inset-0 hidden lg:block"
+        className={`pointer-events-none absolute inset-0 lg:block ${showFloatingCards ? "" : "hidden"}`}
       >
         {/* Top-left — Today's Appointment */}
         <FloatingCard className="pointer-events-auto left-[-2%] top-[12%] w-[230px]">

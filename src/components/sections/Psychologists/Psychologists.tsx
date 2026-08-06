@@ -9,7 +9,17 @@ import { contact } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
-export function Psychologists() {
+export interface PsychologistsProps {
+  psychologistIds?: string[];
+  title?: string;
+  subtitle?: string;
+}
+
+export function Psychologists({ psychologistIds, title, subtitle }: PsychologistsProps) {
+  const filteredPsychologists = psychologistIds
+    ? psychologistsData.filter((p) => psychologistIds.includes(p.id))
+    : psychologistsData;
+
   return (
     <section className="py-20 lg:py-28 px-6 lg:px-12 relative" id="psychologists">
       <div className="mx-auto max-w-[1440px]">
@@ -18,8 +28,8 @@ export function Psychologists() {
           label="Expert Care You Can Trust"
           labelVariant="chip"
           labelIcon={<HeartHandshake />}
-          headline="Meet Our Licensed Psychologists"
-          subheading="Experienced, compassionate and here to help you heal. Choose a psychologist who understands you."
+          headline={title || "Meet Our Licensed Psychologists"}
+          subheading={subtitle || "Experienced, compassionate and here to help you heal. Choose a psychologist who understands you."}
         />
 
         <motion.div
@@ -29,7 +39,7 @@ export function Psychologists() {
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mt-16"
         >
-          {psychologistsData.map((psychologist) => (
+          {filteredPsychologists.map((psychologist) => (
             <PsychologistCard
               key={psychologist.id}
               id={psychologist.id}

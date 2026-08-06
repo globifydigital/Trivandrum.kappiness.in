@@ -113,7 +113,30 @@ const faqs = [
   },
 ];
 
-export function FAQAccordion() {
+import {
+  TRIVANDRUM_FAQS,
+  COUPLE_FAQS,
+  CHILD_FAQS,
+  DEPRESSION_ANXIETY_FAQS,
+  FAMILY_FAQS
+} from "@/data/trivandrum-campaign";
+
+export interface FAQData {
+  icon: any;
+  question: string;
+  answer: string;
+}
+
+export type CampaignType = "trivandrum" | "couple" | "child" | "depression-anxiety" | "family";
+
+export function FAQAccordion({ campaign }: { campaign?: CampaignType }) {
+  let activeItems = faqs;
+  if (campaign === "trivandrum") activeItems = TRIVANDRUM_FAQS;
+  else if (campaign === "couple") activeItems = COUPLE_FAQS;
+  else if (campaign === "child") activeItems = CHILD_FAQS;
+  else if (campaign === "depression-anxiety") activeItems = DEPRESSION_ANXIETY_FAQS;
+  else if (campaign === "family") activeItems = FAMILY_FAQS;
+
   // By default, the first item is open
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -122,8 +145,8 @@ export function FAQAccordion() {
   };
 
   // Split into two columns for desktop
-  const leftColumnFaqs = faqs.filter((_, i) => i % 2 === 0);
-  const rightColumnFaqs = faqs.filter((_, i) => i % 2 !== 0);
+  const leftColumnFaqs = activeItems.filter((_, i) => i % 2 === 0);
+  const rightColumnFaqs = activeItems.filter((_, i) => i % 2 !== 0);
 
   return (
     <div className="w-full flex flex-col lg:flex-row gap-4 lg:gap-6 mt-16">

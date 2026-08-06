@@ -39,7 +39,10 @@ export function ContactForm() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value, type } = e.target;
-    const val = type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
+    let val = type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
+    if (name === "phone" && typeof val === "string") {
+      val = val.replace(/[^0-9+\s-]/g, "");
+    }
     setFormData((prev) => ({ ...prev, [name]: val }));
     setValidationError(null);
   };
@@ -51,12 +54,25 @@ export function ContactForm() {
     if (!formData.name.trim()) return setValidationError("Please enter your name");
     if (!formData.email.trim()) return setValidationError("Please enter your email");
     if (!formData.phone.trim()) return setValidationError("Please enter your phone number");
+
+    // Robust phone validation: strip non-digits and verify length
+    const phoneClean = formData.phone.replace(/\D/g, "");
+    const isValidPhone = 
+      (phoneClean.length === 10) || 
+      (phoneClean.length === 11 && phoneClean.startsWith("0")) || 
+      (phoneClean.length === 12 && phoneClean.startsWith("91"));
+
+    if (!isValidPhone) {
+      return setValidationError("Please enter a valid 10-digit phone number");
+    }
+
     if (!formData.topic) return setValidationError("Please select a discussion topic");
     if (!formData.message.trim()) return setValidationError("Please enter your message");
     if (!formData.consent) return setValidationError("You must agree to the privacy policy consent");
 
     setIsSubmitting(true);
     setSubmitStatus("idle");
+
 
     try {
       const response = await fetch("/api/lead", {

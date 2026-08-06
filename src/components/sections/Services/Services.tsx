@@ -10,7 +10,25 @@ import { contact } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
-export function Services() {
+import { TRIVANDRUM_SERVICES } from "@/data/trivandrum-campaign";
+
+export interface ServiceItem {
+  id: string;
+  icon: any;
+  title: string;
+  description: string;
+  link?: string;
+}
+
+export interface ServicesProps {
+  campaign?: "trivandrum";
+  headline?: React.ReactNode;
+  subheading?: string;
+}
+
+export function Services({ campaign, headline, subheading }: ServicesProps) {
+  const activeServices = (campaign === "trivandrum" ? TRIVANDRUM_SERVICES : servicesData) as ServiceItem[];
+
   return (
     <section className="py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden" id="services">
       <div className="mx-auto max-w-[1280px]">
@@ -19,8 +37,8 @@ export function Services() {
           label="What Brings You Here Today?"
           labelVariant="chip"
           labelIcon={<Leaf />}
-          headline={<>Find Support for What<br className="hidden md:block"/> You're Going Through</>}
-          subheading="Life can be challenging. You don't have to face it alone. Choose what you're struggling with and take the first step towards feeling better."
+          headline={headline || <>Find Support for What<br className="hidden md:block"/> You're Going Through</>}
+          subheading={subheading || "Life can be challenging. You don't have to face it alone. Choose what you're struggling with and take the first step towards feeling better."}
         />
 
         <motion.div
@@ -30,7 +48,7 @@ export function Services() {
           viewport={{ once: true, amount: 0.05 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6"
         >
-          {servicesData.map((service, index) => {
+          {activeServices.map((service, index) => {
             const Icon = service.icon;
             return (
               <ServiceCard
@@ -38,7 +56,7 @@ export function Services() {
                 title={service.title}
                 description={service.description}
                 icon={<Icon />}
-                href={`tel:${contact.phone}`}
+                href={service.link || `tel:${contact.phone}`}
               />
             );
           })}

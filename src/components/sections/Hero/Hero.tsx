@@ -16,7 +16,23 @@ import { HeroVisual } from "./HeroVisual";
 import { HeroStats } from "./HeroStats";
 import { track } from "@/lib/analytics";
 
-export function Hero() {
+export interface HeroProps {
+  title?: React.ReactNode;
+  subtitle?: string;
+  trustText?: string;
+  imageSrc?: string;
+  altText?: string;
+  showFloatingCards?: boolean;
+}
+
+export function Hero({
+  title,
+  subtitle,
+  trustText = "Trusted by Families Across Kerala",
+  imageSrc,
+  altText,
+  showFloatingCards = true,
+}: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -47,7 +63,7 @@ export function Hero() {
                   strokeWidth={1.5}
                 />
                 <span className="text-[13px] font-medium text-cream-50">
-                  Trusted by Families Across Kerala
+                  {trustText}
                 </span>
               </div>
             </motion.div>
@@ -57,22 +73,20 @@ export function Hero() {
               variants={fadeInUp}
               className="mt-6 font-display font-medium text-cream-base text-[44px] leading-[1.05] tracking-[-0.025em] sm:text-[56px] lg:text-[72px] lg:leading-[1.02]"
             >
-              Talk to a Licensed{" "}
-              <br className="hidden sm:block" />
-              Online Psychologist{" "}
-              <br className="hidden sm:block" />
-              in{" "}
-              <span className="text-clay-200">Kerala</span>{" "}
-              Today
+              {title || (
+                <>
+                  Talk to a Licensed <br className="hidden sm:block" />
+                  Online Psychologist <br className="hidden sm:block" />
+                  in <span className="text-clay-200">Kerala</span> Today
+                </>
+              )}
             </motion.h1>
 
             <motion.p
               variants={fadeInUpSm}
               className="mt-6 max-w-[540px] text-[17px] leading-[1.55] text-cream-base/90 lg:text-[18px]"
             >
-              Confidential online counselling in Malayalam and English for
-              anxiety, depression, stress, relationships and emotional
-              wellbeing.
+              {subtitle || "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing."}
             </motion.p>
 
             <motion.div
@@ -138,7 +152,7 @@ export function Hero() {
             animate="visible"
             className="relative lg:pl-4"
           >
-            <HeroVisual />
+            <HeroVisual imageSrc={imageSrc} altText={altText} showFloatingCards={showFloatingCards} />
           </motion.div>
         </div>
       </div>
