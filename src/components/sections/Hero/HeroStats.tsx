@@ -22,7 +22,7 @@ const stats: Stat[] = [
   },
   {
     icon: <Users className="h-5 w-5 text-clay-200" strokeWidth={1.75} />,
-    value: "5000+",
+    value: "100,000+",
     primary: "Sessions",
     secondary: "Completed",
   },

@@ -113,7 +113,7 @@ export function HowItWorks() {
               <div className="h-10 w-10 rounded-full bg-clay-100 flex items-center justify-center text-clay-600">
                 <Users className="h-5 w-5" strokeWidth={1.75} />
               </div>
-              <div className="font-display font-medium text-ink-900 text-[18px]">5000+</div>
+              <div className="font-display font-medium text-ink-900 text-[18px]">100,000+</div>
               <div className="font-sans text-[12px] text-ink-600 leading-tight">Sessions<br/>Completed</div>
             </div>
             

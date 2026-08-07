@@ -39,9 +39,8 @@ export default function HomePage() {
       <BookingForm />
 
       <Services
-        campaign="trivandrum"
-        headline={<>What We <span className="relative inline-block">Help With<div className="absolute -bottom-2 left-0 w-full h-2 bg-clay-200 -z-10 rounded-full"></div></span></>}
-        subheading="Our licensed psychologists in Trivandrum work with adults, couples, children, and families across a range of concerns."
+        headline={<>Find Support for What <span className="relative inline-block">You're Going Through<div className="absolute -bottom-2 left-0 w-full h-2 bg-clay-200 -z-10 rounded-full"></div></span></>}
+        subheading="Life can be challenging. You don't have to face it alone. Choose what you're struggling with and take the first step towards feeling better."
       />
 
       <WhyKappiness campaign="trivandrum" />

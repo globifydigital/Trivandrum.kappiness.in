@@ -14,7 +14,7 @@ type StatItem = {
 const defaultStats: StatItem[] = [
   {
     icon: <Users className="h-6 w-6 text-sage-600" />,
-    value: "500+",
+    value: "20,000+",
     label1: "Clients Served",
     label2: "Trivandrum",
   },
@@ -32,7 +32,7 @@ const defaultStats: StatItem[] = [
   },
   {
     icon: <Star className="h-6 w-6 fill-amber-500 text-amber-500" />,
-    value: "4.8★",
+    value: "4.9★",
     label1: "Google Rating",
     label2: "Verified reviews",
   },

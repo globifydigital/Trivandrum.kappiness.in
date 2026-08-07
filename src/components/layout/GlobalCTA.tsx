@@ -114,11 +114,11 @@ export function GlobalCTA() {
                       </div>
                     ))}
                     <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#556c5e] text-[10px] font-bold text-white">
-                      2k+
+                      20k+
                     </div>
                   </div>
                   <p className="text-[11px] text-ink-500 leading-tight max-w-[140px]">
-                    Trusted by 5000+ individuals and families across Kerala.
+                    Trusted by 20,000+ individuals and families across Kerala.
                   </p>
                 </div>
               </motion.div>

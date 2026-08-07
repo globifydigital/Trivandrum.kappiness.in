@@ -174,7 +174,7 @@ export function Testimonials() {
               <Users className="h-6 w-6" strokeWidth={1.75} />
             </div>
             <div>
-              <div className="font-display font-medium text-ink-900 text-[20px]">5000+</div>
+              <div className="font-display font-medium text-ink-900 text-[20px]">100,000+</div>
               <div className="font-sans text-[13px] text-ink-600 leading-tight">Sessions Completed</div>
             </div>
           </div>
@@ -198,7 +198,7 @@ export function Testimonials() {
               <Users className="h-6 w-6" strokeWidth={1.75} />
             </div>
             <div>
-              <div className="font-display font-medium text-ink-900 text-[20px]">2000+</div>
+              <div className="font-display font-medium text-ink-900 text-[20px]">20,000+</div>
               <div className="font-sans text-[13px] text-ink-600 leading-tight">Happy Clients</div>
             </div>
           </div>

@@ -26,7 +26,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <Users className="h-6 w-6 text-clay-600" strokeWidth={1.5} />
               <div className="flex flex-col">
-                <span className="text-[16px] font-display font-medium text-ink-900 leading-tight">5000+</span>
+                <span className="text-[16px] font-display font-medium text-ink-900 leading-tight">100,000+</span>
                 <span className="text-[11px] text-ink-500 leading-tight">Sessions Completed</span>
               </div>
             </div>
@@ -42,7 +42,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <Heart className="h-6 w-6 text-clay-600" strokeWidth={1.5} />
               <div className="flex flex-col">
-                <span className="text-[16px] font-display font-medium text-ink-900 leading-tight">2000+</span>
+                <span className="text-[16px] font-display font-medium text-ink-900 leading-tight">20,000+</span>
                 <span className="text-[11px] text-ink-500 leading-tight">Happy Clients</span>
               </div>
             </div>
@@ -50,7 +50,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-6 w-6 text-sage-600" strokeWidth={1.5} />
               <div className="flex flex-col">
-                <span className="text-[16px] font-display font-medium text-ink-900 leading-tight">4+ Years</span>
+                <span className="text-[16px] font-display font-medium text-ink-900 leading-tight">10+ Years</span>
                 <span className="text-[11px] text-ink-500 leading-tight">Of Trusted Care</span>
               </div>
             </div>
