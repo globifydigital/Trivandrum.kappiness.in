@@ -18,7 +18,7 @@ export const whyKappinessData = [
   },
   {
     icon: MessageSquare,
-    title: "Malayalam & English Support",
+    title: "Malayalam, English & Tamil Support",
     description: "Choose to speak in the language you're most comfortable with. We're here in your language.",
   },
   {

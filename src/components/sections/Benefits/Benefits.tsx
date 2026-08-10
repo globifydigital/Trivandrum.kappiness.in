@@ -19,7 +19,7 @@ const benefitsData = [
   },
   {
     icon: MessageSquare,
-    title: "Malayalam & English Support",
+    title: "Malayalam, English & Tamil Support",
     description: "Communicate in the language you feel most comfortable in.",
   },
   {

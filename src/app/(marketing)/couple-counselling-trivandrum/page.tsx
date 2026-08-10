@@ -60,7 +60,7 @@ export default function CoupleCounsellingTrivandrumPage() {
         approachTitle="Our Approach to Couple Counselling"
         approachParagraphs={[
           "At Kappiness, couples therapy is conducted in a structured, non-judgmental environment. We employ elements of the Gottman Method and Emotionally Focused Therapy (EFT) to evaluate the dynamics of your partnership.",
-          "Our therapists focus on identifying negative interaction patterns and teaching practical skills to cultivate fondness, manage conflicts productively, and repair emotional ruptures. Sessions are available in both Malayalam and English.",
+          "Our therapists focus on identifying negative interaction patterns and teaching practical skills to cultivate fondness, manage conflicts productively, and repair emotional ruptures. Sessions are available in Malayalam, English, and Tamil.",
         ]}
       />
 

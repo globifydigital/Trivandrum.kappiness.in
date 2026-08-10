@@ -59,7 +59,7 @@ export default function FamilyCounsellingTrivandrumPage() {
         approachTitle="Our Systemic & Empathetic Approach"
         approachParagraphs={[
           "At Kappiness, we treat the family as an interconnected system. We help members examine communication styles, identify generational behavior patterns, and cultivate empathy for one another's perspectives.",
-          "Our therapists aim to create a safe, neutral space where every family member can speak and feel heard, helping to establish healthy boundaries and rules. Sessions are conducted in Malayalam and English.",
+          "Our therapists aim to create a safe, neutral space where every family member can speak and feel heard, helping to establish healthy boundaries and rules. Sessions are conducted in Malayalam, English, and Tamil.",
         ]}
       />
 

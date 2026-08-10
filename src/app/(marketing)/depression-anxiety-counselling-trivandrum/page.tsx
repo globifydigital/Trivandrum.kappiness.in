@@ -60,7 +60,7 @@ export default function DepressionAnxietyCounsellingTrivandrumPage() {
         approachTitle="Our Scientific & Healing Approach"
         approachParagraphs={[
           "We utilize scientifically validated therapeutic approaches, including Cognitive Behavioral Therapy (CBT), Acceptance and Commitment Therapy (ACT), and mindfulness techniques.",
-          "Our therapists work collaboratively with you to trace origin loops, build daily self-regulation strategies, and restore a sense of balance. Sessions are available in both Malayalam and English.",
+          "Our therapists work collaboratively with you to trace origin loops, build daily self-regulation strategies, and restore a sense of balance. Sessions are available in Malayalam, English, and Tamil.",
         ]}
       />
 

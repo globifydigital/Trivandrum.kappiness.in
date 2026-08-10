@@ -40,7 +40,7 @@ export default function PsychologistTrivandrumHubPage() {
             </>
           }
           subtitle="Licensed psychologists and counsellors at Kappiness - Vazhuthacaud, Thiruvananthapuram. In-person sessions, same-week appointments available."
-          trustText="✓ Licensed & Qualified Therapists  ✓ Private & Confidential  ✓ Sessions in Malayalam & English"
+          trustText="✓ Licensed & Qualified Therapists  ✓ Private & Confidential  ✓ Sessions in Malayalam, English & Tamil"
           imageSrc="/images/backgrounds/armchair-cta.png"
           altText="Welcoming physical therapy environment at Kappiness Trivandrum"
           showFloatingCards={false}

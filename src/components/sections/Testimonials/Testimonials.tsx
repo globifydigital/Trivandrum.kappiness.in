@@ -161,6 +161,11 @@ export function Testimonials() {
           ))}
         </div>
 
+        {/* Privacy Disclaimer */}
+        <p className="text-center mt-6 text-[12px] font-sans text-ink-500 italic">
+          To protect the privacy of our clients, all names have been changed and profile images are AI-generated.
+        </p>
+
         {/* Stats Strip */}
         <motion.div
           initial="hidden"

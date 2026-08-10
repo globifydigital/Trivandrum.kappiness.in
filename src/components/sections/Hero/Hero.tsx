@@ -86,7 +86,7 @@ export function Hero({
               variants={fadeInUpSm}
               className="mt-6 max-w-[540px] text-[17px] leading-[1.55] text-cream-base/90 lg:text-[18px]"
             >
-              {subtitle || "Confidential online counselling in Malayalam and English for anxiety, depression, stress, relationships and emotional wellbeing."}
+              {subtitle || "Confidential online counselling in Malayalam, English, and Tamil for anxiety, depression, stress, relationships and emotional wellbeing."}
             </motion.p>
 
             <motion.div
