@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onlineconsultation.kappiness.in/sitemap.xml
+Sitemap: https://trivandrum.kappiness.in/sitemap.xml

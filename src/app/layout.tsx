@@ -27,14 +27,14 @@ export const metadata: Metadata = {
   title: "Psychologist in Trivandrum - In-Person Counselling | Kappiness",
   description:
     "In-person and offline counselling in Trivandrum. Licensed psychologists in Vazhuthacaud for anxiety, depression, marriage counselling, family therapy, and child psychology.",
-  metadataBase: new URL("https://onlineconsultation.kappiness.in"),
+  metadataBase: new URL("https://trivandrum.kappiness.in"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Psychologist in Trivandrum - In-Person Counselling | Kappiness",
     description: "In-person and offline counselling in Trivandrum. Licensed psychologists in Vazhuthacaud for anxiety, depression, marriage counselling, family therapy, and child psychology.",
-    url: "https://onlineconsultation.kappiness.in",
+    url: "https://trivandrum.kappiness.in",
     siteName: "Kappiness",
     locale: "en_IN",
     type: "website",
