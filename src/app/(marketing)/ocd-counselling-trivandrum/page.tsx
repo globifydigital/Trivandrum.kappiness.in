@@ -69,15 +69,15 @@ export default function OcdCounsellingPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "renjini-tr",
           "anna-maria-mathew",
           "sree-lakshmi",
           "wincy-bibi-sv"
         ]}
-        title="Meet Our OCD & Phobia Specialists"
-        subtitle="Licensed professionals at Kappiness Trivandrum with advanced training in clinical psychology and ERP protocols."
+        title="Meet Our OCD Specialists & Full Clinical Team"
+        subtitle="Specialized clinical psychologists and our complete team of licensed therapists at Kappiness Trivandrum."
       />
 
       <Testimonials />

@@ -70,14 +70,14 @@ export default function FamilyCounsellingTrivandrumPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "anna-maria-mathew",
           "renjini-tr",
           "akhil-gl"
         ]}
-        title="Meet Our Family Therapists"
-        subtitle="Licensed professionals in Trivandrum who specialize in family dynamics, parenting support, and systemic family counselling."
+        title="Meet Our Family Therapists & Full Clinical Team"
+        subtitle="Licensed family therapists in Trivandrum, backed by our complete team of mental health professionals."
       />
 
       <Testimonials />

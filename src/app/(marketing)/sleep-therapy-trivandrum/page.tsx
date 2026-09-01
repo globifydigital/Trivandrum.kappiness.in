@@ -69,14 +69,14 @@ export default function SleepTherapyPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "renjini-tr",
           "anna-maria-mathew",
           "wincy-bibi-sv"
         ]}
-        title="Meet Our Sleep Therapy Specialists"
-        subtitle="Licensed professionals in Trivandrum who specialize in sleep hygiene and cognitive therapies for insomnia."
+        title="Meet Our Sleep Therapy Specialists & Full Clinical Team"
+        subtitle="Specialized insomnia and cognitive therapy professionals, backed by our full team of licensed psychologists in Trivandrum."
       />
 
       <Testimonials />

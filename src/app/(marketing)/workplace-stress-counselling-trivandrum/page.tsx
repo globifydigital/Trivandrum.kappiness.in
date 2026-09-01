@@ -69,15 +69,15 @@ export default function WorkplaceStressPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "anna-maria-mathew",
           "renjini-tr",
           "sree-lakshmi",
           "wincy-bibi-sv"
         ]}
-        title="Meet Our Stress Management Specialists"
-        subtitle="Licensed professionals at Kappiness Trivandrum with expertise in corporate stress management and burnout recovery."
+        title="Meet Our Stress Management Specialists & Full Clinical Team"
+        subtitle="Specialized corporate and burnout counselors, backed by our complete clinical team at Kappiness Trivandrum."
       />
 
       <Testimonials />

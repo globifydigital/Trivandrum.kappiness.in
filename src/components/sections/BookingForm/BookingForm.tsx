@@ -80,12 +80,17 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          formType: "Booking Form",
           name: formData.name,
           phone: formData.phone,
-          topic: formData.service || "general",
+          service: formData.service || defaultService || "general",
+          topic: formData.service || defaultService || "general",
+          preferredSlot: formData.preferredTime || "Anytime",
+          preferredTime: formData.preferredTime || "Anytime",
           message: `Preferred Slot: ${formData.preferredTime || "Anytime"}`,
           email: "no-email@kappiness.in",
-          consent: true
+          page: typeof window !== "undefined" ? window.location.pathname : "",
+          consent: true,
         }),
       });
 

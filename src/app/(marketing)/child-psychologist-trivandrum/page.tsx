@@ -70,15 +70,15 @@ export default function ChildPsychologistTrivandrumPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "anna-maria-mathew",
           "wincy-bibi-sv",
           "renjini-tr",
           "sree-lakshmi"
         ]}
-        title="Meet Our Child & Teen Specialists"
-        subtitle="Licensed professionals in Trivandrum who specialize in child psychology, developmental assessments, and adolescent therapy."
+        title="Meet Our Child & Teen Specialists & Full Clinical Team"
+        subtitle="Child and adolescent psychology specialists, backed by our complete team of licensed psychologists in Trivandrum."
       />
 
       <Testimonials />

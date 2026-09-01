@@ -11,14 +11,23 @@ import { staggerContainerFast, fadeInUpSm } from "@/animations/variants";
 
 export interface PsychologistsProps {
   psychologistIds?: string[];
+  priorityIds?: string[];
   title?: string;
   subtitle?: string;
 }
 
-export function Psychologists({ psychologistIds, title, subtitle }: PsychologistsProps) {
-  const filteredPsychologists = psychologistIds
-    ? psychologistsData.filter((p) => psychologistIds.includes(p.id))
-    : psychologistsData;
+export function Psychologists({ psychologistIds, priorityIds, title, subtitle }: PsychologistsProps) {
+  // Always display all team members. If priority IDs are provided (or legacy psychologistIds),
+  // show those specialists first followed by all remaining team members.
+  const activePriorities = priorityIds || psychologistIds;
+  let displayedPsychologists = psychologistsData;
+
+  if (activePriorities && activePriorities.length > 0) {
+    const prioritySet = new Set(activePriorities);
+    const prioritized = psychologistsData.filter((p) => prioritySet.has(p.id));
+    const remaining = psychologistsData.filter((p) => !prioritySet.has(p.id));
+    displayedPsychologists = [...prioritized, ...remaining];
+  }
 
   return (
     <section className="py-20 lg:py-28 px-6 lg:px-12 relative" id="psychologists">
@@ -39,7 +48,7 @@ export function Psychologists({ psychologistIds, title, subtitle }: Psychologist
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mt-16"
         >
-          {filteredPsychologists.map((psychologist) => (
+          {displayedPsychologists.map((psychologist) => (
             <PsychologistCard
               key={psychologist.id}
               id={psychologist.id}

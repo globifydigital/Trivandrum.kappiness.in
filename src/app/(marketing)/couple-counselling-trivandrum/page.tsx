@@ -71,7 +71,7 @@ export default function CoupleCounsellingTrivandrumPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "anna-maria-mathew",
           "wincy-bibi-sv",
@@ -79,8 +79,8 @@ export default function CoupleCounsellingTrivandrumPage() {
           "akhil-gl",
           "dr-vs-ananthakrishnan"
         ]}
-        title="Meet Our Couples & Marriage Specialists"
-        subtitle="Licensed professionals in Trivandrum who specialize in relationship dynamics, communication, and marriage counselling."
+        title="Meet Our Couples & Marriage Specialists & Full Clinical Team"
+        subtitle="Licensed relationship counsellors, backed by our complete team of licensed psychologists and psychiatrists in Trivandrum."
       />
 
       <Testimonials />

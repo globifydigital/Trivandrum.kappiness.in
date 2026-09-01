@@ -69,15 +69,15 @@ export default function GriefTraumaPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "renjini-tr",
           "anna-maria-mathew",
           "sree-lakshmi",
           "wincy-bibi-sv"
         ]}
-        title="Meet Our Grief & Trauma Therapists"
-        subtitle="Licensed professionals in Trivandrum specializing in trauma recovery, PTSD therapy, and bereavement support."
+        title="Meet Our Grief & Trauma Therapists & Full Clinical Team"
+        subtitle="Specialized trauma and bereavement care, backed by our complete team of licensed psychologists in Trivandrum."
       />
 
       <Testimonials />

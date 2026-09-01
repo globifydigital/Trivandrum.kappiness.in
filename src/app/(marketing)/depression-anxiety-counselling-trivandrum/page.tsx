@@ -71,7 +71,7 @@ export default function DepressionAnxietyCounsellingTrivandrumPage() {
       <CounsellingModes />
 
       <Psychologists
-        psychologistIds={[
+        priorityIds={[
           "shahena-sharafudheen",
           "amal-sujith",
           "wincy-bibi-sv",
@@ -79,8 +79,8 @@ export default function DepressionAnxietyCounsellingTrivandrumPage() {
           "sree-lakshmi",
           "rakhi-krishnan"
         ]}
-        title="Meet Our Anxiety & Mood Specialists"
-        subtitle="Licensed professionals in Trivandrum who specialize in managing depression, anxiety, chronic stress, panic attacks, and OCD."
+        title="Meet Our Anxiety & Mood Specialists & Full Clinical Team"
+        subtitle="Licensed professionals specializing in depression and anxiety, backed by our full clinical team in Trivandrum."
       />
 
       <Testimonials />
