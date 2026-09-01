@@ -33,23 +33,40 @@ export async function POST(request: Request) {
       timestamp: istTime,
     };
 
-    if (webhookUrl) {
-      // Note: redirect: "follow" is required because Google Apps Script
-      // responds with a 302 redirect after executing doPost(e).
-      const response = await fetch(webhookUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(enrichedLead),
-        redirect: "follow",
-        cache: "no-store",
-      });
+    if (!webhookUrl) {
+      // eslint-disable-next-line no-console
+      console.error(
+        "CRITICAL ERROR: LEAD_WEBHOOK_URL environment variable is missing on this server! " +
+        "Please add LEAD_WEBHOOK_URL in your hosting dashboard (e.g. Vercel > Settings > Environment Variables)."
+      );
+      return NextResponse.json(
+        { ok: false, error: "Lead webhook destination is not configured on server" },
+        { status: 500 }
+      );
+    }
 
-      if (!response.ok) {
-        // eslint-disable-next-line no-console
-        console.error("Failed to forward lead to webhook:", response.status, response.statusText);
-      }
+    // Note: redirect: "follow" is required because Google Apps Script
+    // responds with a 302 redirect after executing doPost(e).
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(enrichedLead),
+      redirect: "follow",
+      cache: "no-store",
+    });
+
+    const responseText = await response.text();
+
+    if (!response.ok || responseText.includes("accounts.google.com") || responseText.includes("Sign in")) {
+      // eslint-disable-next-line no-console
+      console.error(
+        "Webhook submission warning. Status:",
+        response.status,
+        "Response preview:",
+        responseText.slice(0, 300)
+      );
     }
 
     return NextResponse.json({ ok: true });
