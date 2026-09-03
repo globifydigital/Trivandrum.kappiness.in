@@ -4,6 +4,9 @@ const truthy = (v: string | undefined) =>
 const explicitlyEnabled =
   process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true";
 const isProd = process.env.NODE_ENV === "production";
+const isDebug =
+  process.env.NEXT_PUBLIC_GA_DEBUG_MODE === "true" ||
+  (typeof window !== "undefined" && window.location.search.includes("debug_ga=true"));
 
 export const analyticsConfig = {
   gtmId: truthy(process.env.NEXT_PUBLIC_GTM_ID)
@@ -11,7 +14,7 @@ export const analyticsConfig = {
     : undefined,
   ga4Id: truthy(process.env.NEXT_PUBLIC_GA_ID)
     ? (process.env.NEXT_PUBLIC_GA_ID as string)
-    : undefined,
+    : "G-DF1WH4P2FT",
   googleAdsId: truthy(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
     ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID as string)
     : undefined,
@@ -23,7 +26,8 @@ export const analyticsConfig = {
   clarityProjectId: truthy(process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID)
     ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID as string)
     : undefined,
-  enabled: explicitlyEnabled || isProd,
+  debugMode: isDebug,
+  enabled: explicitlyEnabled || isProd || isDebug,
 } as const;
 
 export function googleAdsConversionSendTo(): string | undefined {

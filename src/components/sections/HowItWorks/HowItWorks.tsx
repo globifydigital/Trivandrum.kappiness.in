@@ -81,10 +81,12 @@ export function HowItWorks() {
               leadingIcon={<Phone className="h-5 w-5" strokeWidth={1.75} />}
               onClick={() =>
                 track("phone_click", {
+                  cta_id: "how_it_works_call_now",
                   location: "how_it_works",
                   cta_label: "Call Now",
                   cta_type: "phone",
                   destination: `tel:${contact.phone}`,
+                  phone_number: contact.phone,
                 })
               }
             >
@@ -96,6 +98,7 @@ export function HowItWorks() {
               leadingIcon={<WhatsAppMark className="h-5 w-5" />}
               onClick={() =>
                 track("whatsapp_click", {
+                  cta_id: "how_it_works_whatsapp",
                   location: "how_it_works",
                   cta_label: "Chat on WhatsApp",
                   cta_type: "whatsapp",

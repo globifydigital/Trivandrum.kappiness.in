@@ -132,7 +132,8 @@ export function CounsellingModes() {
                     className="w-full justify-center group-hover:bg-clay-600 group-hover:text-white group-hover:border-clay-600 transition-all duration-350"
                     onClick={() =>
                       track("whatsapp_click", {
-                        location: "services",
+                        cta_id: `counselling_mode_whatsapp_${mode.title.toLowerCase().replace(/\s+/g, "_")}`,
+                        location: "counselling_modes",
                         cta_label: `Book ${mode.title}`,
                         cta_type: "whatsapp",
                         destination: contact.whatsappHref,

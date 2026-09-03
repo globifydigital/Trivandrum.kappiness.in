@@ -80,10 +80,12 @@ export function GlobalCTA() {
                     trailingIcon={<ArrowRight strokeWidth={1.75} />}
                     onClick={() =>
                       track("phone_click", {
+                        cta_id: "global_cta_call_now",
                         location: "global_cta",
                         cta_label: "Call Now",
                         cta_type: "phone",
                         destination: `tel:${contact.phone}`,
+                        phone_number: contact.phone,
                       })
                     }
                   >
@@ -95,6 +97,7 @@ export function GlobalCTA() {
                     leadingIcon={<WhatsAppMark className="h-5 w-5" />}
                     onClick={() =>
                       track("whatsapp_click", {
+                        cta_id: "global_cta_whatsapp",
                         location: "global_cta",
                         cta_label: "Chat on WhatsApp",
                         cta_type: "whatsapp",

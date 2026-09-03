@@ -12,6 +12,8 @@ export type EventName =
   | "testimonial_click"
   | "featured_media_click"
   | "phone_click"
+  | "email_click"
+  | "cta_click"
   | "form_submit"
   | "booking_success"
   | "chat_widget_loaded"
@@ -22,8 +24,10 @@ export type EventLocation =
   | "header"
   | "hero"
   | "sticky_mobile"
+  | "floating"
   | "footer"
   | "services"
+  | "counselling_modes"
   | "psychologists"
   | "testimonials"
   | "faq"
@@ -32,19 +36,32 @@ export type EventLocation =
   | "issues"
   | "global_cta"
   | "booking_form"
+  | "contact_page"
   | "how_it_works";
 
 export type EventParams = {
   location?: EventLocation;
+  cta_id?: string;
   cta_label?: string;
-  cta_type?: "phone" | "whatsapp" | "book" | "form" | "external";
+  cta_text?: string;
+  cta_location?: string;
+  cta_type?: "phone" | "whatsapp" | "book" | "form" | "external" | "navigation";
   destination?: string;
+  phone_number?: string;
+  form_id?: string;
+  form_name?: string;
+  form_location?: string;
+  page_name?: string;
+  page_type?: string;
+  page_url?: string;
+  page_path?: string;
   card_id?: string;
   card_index?: number;
   section?: string;
   value?: number;
   currency?: string;
   transaction_id?: string;
+  debug_mode?: boolean;
   [key: string]: unknown;
 };
 
@@ -87,8 +104,10 @@ function reportToClarity(event: EventName, params: EventParams) {
   if (typeof clarity !== "function") return;
   try {
     clarity("event", event);
-    if (params.location) clarity("set", "location", params.location);
-    if (params.cta_label) clarity("set", "cta_label", params.cta_label);
+    const loc = params.cta_location || params.location;
+    const label = params.cta_label || params.cta_text;
+    if (loc) clarity("set", "location", loc);
+    if (label) clarity("set", "cta_label", label);
   } catch {
     // Clarity is best-effort — never block user flow
   }
@@ -104,12 +123,27 @@ export function track(event: EventName, params: EventParams = {}): void {
     return;
   }
 
-  const dedupeKey = `${event}::${params.location ?? "_"}::${params.cta_label ?? "_"}::${params.destination ?? "_"}::${params.card_id ?? "_"}`;
+  const ctaId = params.cta_id ?? (params.location ? `${params.location}_${event}` : undefined);
+  const dedupeKey = `${event}::${ctaId ?? "_"}::${params.location ?? "_"}::${params.cta_label ?? "_"}::${params.destination ?? "_"}`;
   if (shouldSkip(dedupeKey)) return;
+
+  const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+
+  const enrichedParams: EventParams = {
+    ...params,
+    cta_id: ctaId,
+    cta_location: params.cta_location ?? params.location,
+    cta_text: params.cta_text ?? params.cta_label,
+    page_path: params.page_path ?? currentPath,
+    page_url: params.page_url ?? currentUrl,
+    page_name: params.page_name ?? (currentPath === "/" ? "home" : currentPath.replace(/^\//, "")),
+    ...(analyticsConfig.debugMode ? { debug_mode: true } : {}),
+  };
 
   pushDataLayer({
     event,
-    ...params,
+    ...enrichedParams,
     _ts: Date.now(),
   });
 
@@ -117,12 +151,13 @@ export function track(event: EventName, params: EventParams = {}): void {
   const hasGTM = Boolean(analyticsConfig.gtmId);
   if (!hasGTM && typeof window.gtag === "function" && analyticsConfig.ga4Id) {
     window.gtag("event", event, {
-      ...params,
+      ...enrichedParams,
       send_to: analyticsConfig.ga4Id,
+      transport_type: "beacon",
     });
   }
 
-  reportToClarity(event, params);
+  reportToClarity(event, enrichedParams);
 }
 
 async function sha256(input: string): Promise<string> {
@@ -217,6 +252,8 @@ export async function trackConversion(
     window.gtag("event", event, {
       ...rest,
       send_to: analyticsConfig.ga4Id,
+      transport_type: "beacon",
+      ...(analyticsConfig.debugMode ? { debug_mode: true } : {}),
     });
   }
 

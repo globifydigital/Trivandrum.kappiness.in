@@ -130,10 +130,12 @@ export function Psychologists({ psychologistIds, priorityIds, title, subtitle }:
                trailingIcon={<ArrowRight strokeWidth={1.75} />}
                onClick={() =>
                  track("phone_click", {
+                   cta_id: "psychologists_section_call_now",
                    location: "psychologists",
                    cta_label: "Call Now",
                    cta_type: "phone",
                    destination: `tel:${contact.phone}`,
+                   phone_number: contact.phone,
                  })
                }
              >

@@ -96,7 +96,13 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
 
       if (response.ok) {
         track("form_submit", {
-          service: formData.service,
+          form_id: "booking_block_form",
+          form_name: "Appointment Booking Form",
+          form_location: "booking_block",
+          location: "booking_form",
+          cta_id: "booking_form_submit",
+          cta_type: "form",
+          service: formData.service || defaultService || "general",
           preferred_time: formData.preferredTime,
         });
         setSubmitStatus("success");
@@ -290,8 +296,10 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
                     rel="noopener noreferrer"
                     onClick={() => {
                       track("whatsapp_click", {
+                        cta_id: "booking_form_whatsapp",
                         location: "booking_form",
                         cta_label: "Chat to Book via WhatsApp",
+                        cta_type: "whatsapp",
                         destination: contact.whatsappHref,
                       });
                     }}

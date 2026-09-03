@@ -18,6 +18,7 @@ import { FAQ } from "@/components/sections/FAQ/FAQ";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { contact, nav, company } from "@/config/site";
 import { fadeInUp, fadeInUpSm, staggerContainerFast } from "@/animations/variants";
+import { track } from "@/lib/analytics";
 
 export function ContactPageContent() {
   return (
@@ -89,6 +90,15 @@ export function ContactPageContent() {
                           href={contact.whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            track("whatsapp_click", {
+                              cta_id: "contact_page_whatsapp",
+                              location: "contact_page",
+                              cta_label: "WhatsApp Chat",
+                              cta_type: "whatsapp",
+                              destination: contact.whatsappHref,
+                            })
+                          }
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-[#20ba56] transition-all active:scale-[0.98]"
                         >
                           <MessageSquare className="h-4.5 w-4.5" />
@@ -97,6 +107,16 @@ export function ContactPageContent() {
                         {/* Call Now CTA */}
                         <a
                           href={`tel:${contact.phone}`}
+                          onClick={() =>
+                            track("phone_click", {
+                              cta_id: "contact_page_call_now",
+                              location: "contact_page",
+                              cta_label: "Call Now",
+                              cta_type: "phone",
+                              destination: `tel:${contact.phone}`,
+                              phone_number: contact.phone,
+                            })
+                          }
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-500 text-white text-xs font-semibold hover:bg-sage-600 transition-all active:scale-[0.98]"
                         >
                           <Phone className="h-4.5 w-4.5" />
@@ -118,6 +138,15 @@ export function ContactPageContent() {
                       <div className="space-y-1">
                         <a 
                           href={`mailto:${contact.email}`} 
+                          onClick={() =>
+                            track("email_click", {
+                              cta_id: "contact_page_email",
+                              location: "contact_page",
+                              cta_label: "Email Kappiness",
+                              cta_type: "external",
+                              destination: `mailto:${contact.email}`,
+                            })
+                          }
                           className="block text-ink-900 font-semibold text-base hover:text-sage-600 transition-colors break-all"
                         >
                           {contact.email}
@@ -168,6 +197,15 @@ export function ContactPageContent() {
                     href={`https://maps.google.com/?q=${encodeURIComponent(company.address)}`}
                     target="_blank" 
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      track("cta_click", {
+                        cta_id: "contact_page_maps",
+                        location: "contact_page",
+                        cta_label: "View on Google Maps",
+                        cta_type: "navigation",
+                        destination: `https://maps.google.com/?q=${encodeURIComponent(company.address)}`,
+                      })
+                    }
                     className="inline-flex items-center gap-1 text-xs font-semibold text-sage-700 hover:text-clay-600 transition-colors bg-white px-3 py-1.5 rounded-full border border-cream-sunken shadow-sm mt-1"
                   >
                     <span>View on Google Maps</span>

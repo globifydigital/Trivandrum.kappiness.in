@@ -63,10 +63,12 @@ export function StickyMobileCTA() {
             href={`tel:${contact.phone}`}
             onClick={() =>
               track("phone_click", {
+                cta_id: "sticky_mobile_call_now",
                 location: "sticky_mobile",
                 cta_label: "Call Now",
                 cta_type: "phone",
                 destination: `tel:${contact.phone}`,
+                phone_number: contact.phone,
               })
             }
             className="flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-full border border-sage-300 bg-white text-ink-900 font-medium text-[15px] shadow-sm hover:bg-sage-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2"
@@ -82,6 +84,7 @@ export function StickyMobileCTA() {
             rel="noopener noreferrer"
             onClick={() =>
               track("whatsapp_click", {
+                cta_id: "sticky_mobile_whatsapp",
                 location: "sticky_mobile",
                 cta_label: "WhatsApp",
                 cta_type: "whatsapp",

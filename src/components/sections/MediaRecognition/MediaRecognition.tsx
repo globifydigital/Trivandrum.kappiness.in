@@ -309,6 +309,7 @@ export function MediaRecognition() {
                 leadingIcon={<WhatsAppMark className="h-5 w-5" />}
                 onClick={() =>
                   track("whatsapp_click", {
+                    cta_id: "media_recognition_whatsapp",
                     location: "media_recognition",
                     cta_label: "Chat on WhatsApp",
                     cta_type: "whatsapp",

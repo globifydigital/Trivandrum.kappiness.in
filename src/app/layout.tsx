@@ -57,12 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Google tag (gtag.js) */}
-        {/* eslint-disable-next-line @next/next/next-script-for-ga */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-DF1WH4P2FT"
-        />
+        {/* Google Consent Mode v2 & Analytics Setup */}
         {/* eslint-disable-next-line @next/next/next-script-for-ga */}
         <script
           dangerouslySetInnerHTML={{
@@ -70,12 +65,41 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               window.gtag = gtag;
-              gtag('js', new Date());
 
-              gtag('config', 'G-DF1WH4P2FT');
+              // Google Consent Mode v2 Default State
+              gtag('consent', 'default', {
+                'analytics_storage': 'granted',
+                'ad_storage': 'granted',
+                'ad_user_data': 'granted',
+                'ad_personalization': 'granted',
+                'wait_for_update': 500
+              });
+
+              gtag('js', new Date());
             `,
           }}
         />
+        {/* Load direct GA4 gtag.js ONLY when GTM is not active to prevent duplicate pageviews */}
+        {!(process.env.NEXT_PUBLIC_GTM_ID && !process.env.NEXT_PUBLIC_GTM_ID.includes("XXX")) && (
+          <>
+            {/* eslint-disable-next-line @next/next/next-script-for-ga */}
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID && !process.env.NEXT_PUBLIC_GA_ID.includes("XXX") ? process.env.NEXT_PUBLIC_GA_ID : "G-DF1WH4P2FT"}`}
+            />
+            {/* eslint-disable-next-line @next/next/next-script-for-ga */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  gtag('config', '${process.env.NEXT_PUBLIC_GA_ID && !process.env.NEXT_PUBLIC_GA_ID.includes("XXX") ? process.env.NEXT_PUBLIC_GA_ID : "G-DF1WH4P2FT"}', {
+                    debug_mode: ${process.env.NEXT_PUBLIC_GA_DEBUG_MODE === "true" || process.env.NODE_ENV !== "production"},
+                    send_page_view: true
+                  });
+                `,
+              }}
+            />
+          </>
+        )}
       </head>
       <body className="bg-cream-base text-ink-900 font-sans antialiased" suppressHydrationWarning>
         <a

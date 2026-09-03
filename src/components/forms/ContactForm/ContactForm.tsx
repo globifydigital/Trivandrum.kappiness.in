@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 interface FormData {
   name: string;
@@ -87,6 +88,15 @@ export function ContactForm() {
       });
 
       if (response.ok) {
+        track("form_submit", {
+          form_id: "contact_form",
+          form_name: "Contact Us Form",
+          form_location: "contact_page",
+          location: "contact_page",
+          cta_id: "contact_form_submit",
+          cta_type: "form",
+          topic: formData.topic,
+        });
         setSubmitStatus("success");
         setFormData({
           name: "",

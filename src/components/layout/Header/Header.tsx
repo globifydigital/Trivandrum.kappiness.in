@@ -48,8 +48,10 @@ export function Header() {
             aria-label="Chat with us on WhatsApp"
             onClick={() =>
               track("whatsapp_click", {
+                cta_id: "header_whatsapp",
                 location: "header",
                 cta_label: "WhatsApp",
+                cta_type: "whatsapp",
                 destination: contact.whatsappHref,
               })
             }
@@ -67,10 +69,12 @@ export function Header() {
             className="!px-4 sm:!px-7 !bg-clay-100 !text-clay-700 hover:!bg-clay-200 !shadow-none whitespace-nowrap text-sm sm:text-base"
             onClick={() =>
               track("phone_click", {
+                cta_id: "header_call_now",
                 location: "header",
                 cta_label: nav.ctaLabel,
                 cta_type: "phone",
                 destination: nav.ctaHref,
+                phone_number: contact.phone,
               })
             }
           >

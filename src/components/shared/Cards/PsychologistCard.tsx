@@ -201,16 +201,18 @@ export function PsychologistCard({
           href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hi, I would like to consult with ${name}.`)}`}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() =>
+          onClick={() => {
+            const specificHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hi, I would like to consult with ${name}.`)}`;
             track("whatsapp_click", {
+              cta_id: `psychologist_card_whatsapp_${id}`,
               location: "psychologists",
-              cta_label: "Chat on WhatsApp",
+              cta_label: `Chat on WhatsApp with ${name}`,
               cta_type: "whatsapp",
-              destination: contact.whatsappHref,
+              destination: specificHref,
               card_id: id,
               psychologist_name: name,
-            })
-          }
+            });
+          }}
           className="inline-flex items-center justify-center gap-2.5 w-full h-12 px-6 rounded-full bg-[#25D366] text-white font-medium text-[15px] shadow-sm hover:bg-[#20ba5a] active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
         >
           <WhatsAppMark className="h-5 w-5 text-white fill-white" />

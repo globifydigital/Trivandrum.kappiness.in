@@ -23,7 +23,8 @@ export function WhatsAppButton() {
         aria-label="Chat with us on WhatsApp"
         onClick={() =>
           track("whatsapp_click", {
-            location: "sticky_mobile",
+            cta_id: "floating_whatsapp",
+            location: "floating",
             cta_label: "Floating WhatsApp",
             cta_type: "whatsapp",
             destination: contact.whatsappHref,

@@ -102,10 +102,12 @@ export function Hero({
                 className="sm:min-w-[280px] !bg-clay-100 !text-clay-700 hover:!bg-clay-200 !shadow-none"
                 onClick={() => {
                   track("phone_click", {
+                    cta_id: "hero_call_now",
                     location: "hero",
                     cta_label: "Call Now",
                     cta_type: "phone",
                     destination: `tel:${contact.phone}`,
+                    phone_number: contact.phone,
                   });
                 }}
               >
@@ -118,15 +120,11 @@ export function Hero({
                 rel="noopener noreferrer"
                 aria-label="Chat with us on WhatsApp"
                 onClick={() => {
-                  track("hero_cta_click", {
+                  track("whatsapp_click", {
+                    cta_id: "hero_whatsapp",
                     location: "hero",
                     cta_label: "Chat on WhatsApp",
                     cta_type: "whatsapp",
-                    destination: contact.whatsappHref,
-                  });
-                  track("whatsapp_click", {
-                    location: "hero",
-                    cta_label: "Chat on WhatsApp",
                     destination: contact.whatsappHref,
                   });
                 }}
