@@ -24,7 +24,7 @@ export const psychologistsData = [
     name: "Janet Mariyam Thomas",
     title: "Psychologist & Expressive Art Therapy Practitioner",
     degree: "",
-    experience: "",
+    experience: "4000+ Therapy hrs",
     imageSrc: "/images/psychologists/janet.jpg",
     specializations: [
       "Anxiety & Stress Management",
