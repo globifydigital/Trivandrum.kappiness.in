@@ -71,7 +71,7 @@ export default function WorkplaceStressPage() {
       <Psychologists
         priorityIds={[
           "shahena-sharafudheen",
-          "anna-maria-mathew",
+          "janet-mariyam-thomas",
           "renjini-tr",
           "sree-lakshmi",
           "wincy-bibi-sv"

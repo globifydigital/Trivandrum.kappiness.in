@@ -72,7 +72,7 @@ export default function ChildPsychologistTrivandrumPage() {
       <Psychologists
         priorityIds={[
           "shahena-sharafudheen",
-          "anna-maria-mathew",
+          "janet-mariyam-thomas",
           "wincy-bibi-sv",
           "renjini-tr",
           "sree-lakshmi"

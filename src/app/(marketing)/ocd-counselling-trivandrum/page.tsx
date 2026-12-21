@@ -72,7 +72,7 @@ export default function OcdCounsellingPage() {
         priorityIds={[
           "shahena-sharafudheen",
           "renjini-tr",
-          "anna-maria-mathew",
+          "janet-mariyam-thomas",
           "sree-lakshmi",
           "wincy-bibi-sv"
         ]}
