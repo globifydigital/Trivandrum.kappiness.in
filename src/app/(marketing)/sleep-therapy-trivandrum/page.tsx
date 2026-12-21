@@ -72,7 +72,7 @@ export default function SleepTherapyPage() {
         priorityIds={[
           "shahena-sharafudheen",
           "renjini-tr",
-          "anna-maria-mathew",
+          "janet-mariyam-thomas",
           "wincy-bibi-sv"
         ]}
         title="Meet Our Sleep Therapy Specialists & Full Clinical Team"

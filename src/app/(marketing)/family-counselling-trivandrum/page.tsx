@@ -72,7 +72,7 @@ export default function FamilyCounsellingTrivandrumPage() {
       <Psychologists
         priorityIds={[
           "shahena-sharafudheen",
-          "anna-maria-mathew",
+          "janet-mariyam-thomas",
           "renjini-tr",
           "akhil-gl"
         ]}

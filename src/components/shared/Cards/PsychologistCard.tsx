@@ -86,9 +86,11 @@ export function PsychologistCard({
           className="object-contain"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        <div className="absolute top-4 left-4 flex items-center rounded-full bg-ink-900/70 backdrop-blur-md px-3 py-1.5 text-[12px] font-medium text-white">
-          {experience}
-        </div>
+        {experience && (
+          <div className="absolute top-4 left-4 flex items-center rounded-full bg-ink-900/70 backdrop-blur-md px-3 py-1.5 text-[12px] font-medium text-white">
+            {experience}
+          </div>
+        )}
         <button
           className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-md text-ink-500 transition-colors hover:text-clay-500"
           aria-label="Save to favorites"

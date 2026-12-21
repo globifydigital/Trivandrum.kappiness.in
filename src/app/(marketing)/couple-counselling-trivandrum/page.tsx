@@ -73,7 +73,7 @@ export default function CoupleCounsellingTrivandrumPage() {
       <Psychologists
         priorityIds={[
           "shahena-sharafudheen",
-          "anna-maria-mathew",
+          "janet-mariyam-thomas",
           "wincy-bibi-sv",
           "anagha-ajith",
           "akhil-gl",
