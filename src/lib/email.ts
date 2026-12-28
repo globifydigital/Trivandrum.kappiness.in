@@ -33,6 +33,9 @@ function label(value: string | undefined) {
   return Object.hasOwn(LABELS, value) ? LABELS[value] : value;
 }
 
+/** Tells apart leads from the Kappiness sites that share an inbox. */
+const SITE_LABEL = "Trivandrum";
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -51,6 +54,7 @@ export function buildLeadEmail(lead: Lead) {
   const isBooking = Boolean(lead.preferredTime);
 
   const rows: Array<{ label: string; value: string | undefined; href?: string }> = [
+    { label: "Site", value: SITE_LABEL },
     { label: "Name", value: lead.name },
     { label: "Phone", value: lead.phone, href: `tel:${toTelNumber(lead.phone)}` },
     { label: "Email", value: email },
@@ -73,10 +77,10 @@ export function buildLeadEmail(lead: Lead) {
 
   return {
     // No service or topic here: subjects show in phone notifications.
-    subject: `New ${lead.formType} lead: ${lead.name}`,
+    subject: `[${SITE_LABEL}] New ${lead.formType} lead: ${lead.name}`,
     replyTo: email && z.string().email().safeParse(email).success ? email : undefined,
     text: filled.map(({ label: heading, value }) => `${heading}: ${value}`).join("\n"),
-    html: `<!doctype html><html><body style="margin:0;padding:24px;background:#f7f5f0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5"><div style="max-width:560px;margin:0 auto;padding:24px;background:#ffffff;border-radius:12px"><h1 style="margin:0 0 12px;font-size:20px;color:#1f2937">New lead: ${escapeHtml(lead.formType)}</h1><table role="presentation" style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin:16px 0 0;font-size:12px;color:#6b7280">Sent from ${escapeHtml(siteConfig.url)}</p></div></body></html>`,
+    html: `<!doctype html><html><body style="margin:0;padding:24px;background:#f7f5f0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5"><div style="max-width:560px;margin:0 auto;padding:24px;background:#ffffff;border-radius:12px"><h1 style="margin:0 0 12px;font-size:20px;color:#1f2937">${SITE_LABEL}: new ${escapeHtml(lead.formType)} lead</h1><table role="presentation" style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin:16px 0 0;font-size:12px;color:#6b7280">Sent from ${escapeHtml(siteConfig.url)}</p></div></body></html>`,
   };
 }
 
