@@ -1,78 +1,91 @@
 import { NextResponse } from "next/server";
+import { sendLeadEmail } from "@/lib/email";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
+import { leadSchema, type Lead } from "@/lib/lead";
+
+export const maxDuration = 30;
+
+const DELIVERY_TIMEOUT_MS = 10_000;
+
+function pageFromReferer(request: Request) {
+  const referer = request.headers.get("referer");
+  if (!referer) return "";
+  try {
+    const url = new URL(referer);
+    return url.pathname + url.search;
+  } catch {
+    return referer;
+  }
+}
+
+/** Records the lead in the Google Sheet. Throws if it was not accepted. */
+async function sendToWebhook(lead: Lead, signal: AbortSignal) {
+  const webhookUrl = process.env.LEAD_WEBHOOK_URL;
+  if (!webhookUrl) throw new Error("LEAD_WEBHOOK_URL is not set");
+
+  // Note: redirect: "follow" is required because Google Apps Script
+  // responds with a 302 redirect after executing doPost(e).
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lead),
+    redirect: "follow",
+    cache: "no-store",
+    signal,
+  });
+  const body = await response.text();
+
+  // A script that isn't shared publicly answers 200 with a Google sign-in page.
+  if (!response.ok || body.includes("accounts.google.com") || body.includes("Sign in")) {
+    throw new Error(`Webhook rejected the lead (status ${response.status})`);
+  }
+}
 
 export async function POST(request: Request) {
+  let data: unknown;
   try {
-    const data = await request.json();
-    const webhookUrl = process.env.LEAD_WEBHOOK_URL;
-
-    // Extract referrer page URL if not explicitly provided by the client
-    const referer = request.headers.get("referer") || "";
-    let pagePath = data.page || data.pageUrl || "";
-    if (!pagePath && referer) {
-      try {
-        const parsedUrl = new URL(referer);
-        pagePath = parsedUrl.pathname + parsedUrl.search;
-      } catch {
-        pagePath = referer;
-      }
-    }
-
-    // Format IST timestamp for the sheet
-    const now = new Date();
-    const istTime = now.toLocaleString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
-
-    const enrichedLead = {
-      ...data,
-      page: pagePath || "/",
-      formType: data.formType || "Inquiry Form",
-      submittedAt: istTime,
-      timestamp: istTime,
-    };
-
-    if (!webhookUrl) {
-      // eslint-disable-next-line no-console
-      console.error(
-        "CRITICAL ERROR: LEAD_WEBHOOK_URL environment variable is missing on this server! " +
-        "Please add LEAD_WEBHOOK_URL in your hosting dashboard (e.g. Vercel > Settings > Environment Variables)."
-      );
-      return NextResponse.json(
-        { ok: false, error: "Lead webhook destination is not configured on server" },
-        { status: 500 }
-      );
-    }
-
-    // Note: redirect: "follow" is required because Google Apps Script
-    // responds with a 302 redirect after executing doPost(e).
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(enrichedLead),
-      redirect: "follow",
-      cache: "no-store",
-    });
-
-    const responseText = await response.text();
-
-    if (!response.ok || responseText.includes("accounts.google.com") || responseText.includes("Sign in")) {
-      // eslint-disable-next-line no-console
-      console.error(
-        "Webhook submission warning. Status:",
-        response.status,
-        "Response preview:",
-        responseText.slice(0, 300)
-      );
-    }
-
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error("Error processing lead submission:", error);
-    return NextResponse.json({ ok: false, error: "Internal server error" }, { status: 500 });
+    data = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
+
+  // Answer bots with success so they don't retry without the hidden field.
+  if (data && typeof data === "object" && (data as Record<string, unknown>)[HONEYPOT_FIELD]) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const parsed = leadSchema.safeParse(data);
+  if (!parsed.success) {
+    return NextResponse.json({ ok: false, error: "Invalid form details" }, { status: 400 });
+  }
+
+  const istTime = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+  const lead: Lead = {
+    ...parsed.data,
+    page: parsed.data.page || pageFromReferer(request) || "/",
+    formType: parsed.data.formType || "Inquiry Form",
+    submittedAt: istTime,
+    timestamp: istTime,
+  };
+
+  // Independent deliveries: the lead is safe as long as one of them succeeds.
+  const results = await Promise.allSettled([
+    sendLeadEmail(lead, AbortSignal.timeout(DELIVERY_TIMEOUT_MS)),
+    sendToWebhook(lead, AbortSignal.timeout(DELIVERY_TIMEOUT_MS)),
+  ]);
+  results.forEach((result, index) => {
+    if (result.status === "rejected") {
+      // eslint-disable-next-line no-console
+      console.error(`Lead ${index === 0 ? "email" : "webhook"} failed:`, result.reason);
+    }
+  });
+
+  if (results.every((result) => result.status === "rejected")) {
+    return NextResponse.json({ ok: false, error: "Could not deliver lead" }, { status: 502 });
+  }
+  return NextResponse.json({ ok: true });
 }

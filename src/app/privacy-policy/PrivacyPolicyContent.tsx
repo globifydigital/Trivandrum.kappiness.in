@@ -371,6 +371,10 @@ export function PrivacyPolicyContent() {
                     We share only the minimum amount of data required for them to perform their services. In the sections below, we explicitly detail 
                     our integrations with Google, Microsoft, LeadConnector, and WhatsApp.
                   </p>
+                  <p>
+                    We also use Resend, an email delivery service, to send the details you submit through our booking and contact forms 
+                    to our team by email.
+                  </p>
                 </div>
               </section>
 
