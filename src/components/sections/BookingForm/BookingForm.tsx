@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, CheckCircle2, AlertCircle, Phone, MessageSquare } from "lucide-react";
 import { contact } from "@/config/site";
 import { track } from "@/lib/analytics";
+import { HoneypotField, readHoneypot } from "@/components/forms/fields/HoneypotField";
 
 interface BookingFormData {
   name: string;
@@ -54,8 +55,9 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
     setValidationError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
 
     if (!formData.name.trim()) return setValidationError("Please enter your name");
     if (!formData.phone.trim()) return setValidationError("Please enter your phone number");
@@ -80,6 +82,7 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...readHoneypot(form),
           formType: "Booking Form",
           name: formData.name,
           phone: formData.phone,
@@ -166,6 +169,7 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
                 animate={{ opacity: 1 }}
                 className="space-y-6"
               >
+                <HoneypotField />
                 {validationError && (
                   <motion.div
                     initial={{ opacity: 0, y: -8 }}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { track } from "@/lib/analytics";
+import { HoneypotField, readHoneypot } from "@/components/forms/fields/HoneypotField";
 
 interface FormData {
   name: string;
@@ -48,8 +49,9 @@ export function ContactForm() {
     setValidationError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
 
     // Basic Validation
     if (!formData.name.trim()) return setValidationError("Please enter your name");
@@ -81,6 +83,7 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          ...readHoneypot(form),
           service: formData.topic,
           formType: "Contact Form",
           page: typeof window !== "undefined" ? window.location.pathname : "",
@@ -160,6 +163,7 @@ export function ContactForm() {
             animate={{ opacity: 1 }}
             className="space-y-5"
           >
+            <HoneypotField />
             {/* Input field validation error */}
             {validationError && (
               <motion.div
@@ -271,6 +275,7 @@ export function ContactForm() {
                 value={formData.message}
                 onChange={handleChange}
                 rows={4}
+                maxLength={5000}
                 placeholder="Briefly describe what you'd like to work through..."
                 className="w-full px-4 py-3 rounded-xl border border-cream-sunken bg-cream-base/10 text-ink-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white text-[15px] transition-all resize-none"
               />
