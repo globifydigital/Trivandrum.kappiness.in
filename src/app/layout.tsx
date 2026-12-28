@@ -1,28 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Fraunces, Inter } from "next/font/google";
 import {
   ConversionTracker,
   GoogleTagManagerNoScript,
   MicrosoftClarity,
 } from "@/components/analytics";
 import { LeadConnectorChat } from "@/components/integrations/LeadConnectorChat/LeadConnectorChat";
+import { fontVariables } from "./fonts";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Psychologist in Trivandrum - In-Person Counselling | Kappiness",
@@ -55,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         {/* Google Consent Mode v2 & Analytics Setup */}
         {/* eslint-disable-next-line @next/next/next-script-for-ga */}
